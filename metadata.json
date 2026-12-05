@@ -1,0 +1,8 @@
+{
+  "name": "OrderPilot AI",
+  "description": "Autonomous e-commerce order operations department powered by Gemini AI, Model Context Protocol (MCP), and MongoDB persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

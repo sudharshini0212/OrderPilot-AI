@@ -1,0 +1,3927 @@
+{
+  "users": [
+    {
+      "userId": "USR-ADMIN-01",
+      "name": "Elena Vance",
+      "email": "elena.vance@orderpilot.io",
+      "role": "admin",
+      "department": "VP Order Operations",
+      "avatarUrl": "/src/assets/images/avatar_ops_director_1796492025944.jpg",
+      "createdAt": "2026-11-05T19:20:08.527Z"
+    },
+    {
+      "userId": "USR-OPS-01",
+      "name": "Marcus Chen",
+      "email": "marcus.chen@orderpilot.io",
+      "role": "operator",
+      "department": "Fulfilment Operations Specialist",
+      "createdAt": "2026-11-15T19:20:08.527Z"
+    }
+  ],
+  "customers": [
+    {
+      "customerId": "CUST-101",
+      "name": "Meridian Architecture Group",
+      "email": "procurement@meridianarch.com",
+      "phone": "+1-212-555-0142",
+      "tier": "enterprise",
+      "shippingAddress": {
+        "street": "450 Lexington Ave, Suite 1400",
+        "city": "New York",
+        "state": "NY",
+        "postalCode": "10017",
+        "country": "US"
+      },
+      "createdAt": "2026-11-02T11:20:08.527Z"
+    },
+    {
+      "customerId": "CUST-102",
+      "name": "Northstar FinTech Labs",
+      "email": "ops@northstarfintech.io",
+      "phone": "+1-415-555-0193",
+      "tier": "enterprise",
+      "shippingAddress": {
+        "street": "600 Montgomery St",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94111",
+        "country": "US"
+      },
+      "createdAt": "2026-11-04T13:20:08.527Z"
+    },
+    {
+      "customerId": "CUST-103",
+      "name": "Hannah Lindqvist",
+      "email": "hannah.l@studioforma.co",
+      "phone": "+1-512-555-0174",
+      "tier": "vip",
+      "shippingAddress": {
+        "street": "301 Congress Ave",
+        "city": "Austin",
+        "state": "TX",
+        "postalCode": "78701",
+        "country": "US"
+      },
+      "createdAt": "2026-11-09T23:20:08.527Z"
+    },
+    {
+      "customerId": "CUST-104",
+      "name": "Cobalt Robotics Inc.",
+      "email": "supply@cobaltrobotics.ai",
+      "phone": "+1-617-555-0128",
+      "tier": "enterprise",
+      "shippingAddress": {
+        "street": "125 High St",
+        "city": "Boston",
+        "state": "MA",
+        "postalCode": "02110",
+        "country": "US"
+      },
+      "createdAt": "2026-11-11T15:20:08.527Z"
+    },
+    {
+      "customerId": "CUST-105",
+      "name": "David Kowalski",
+      "email": "dkowalski@bluepeak.net",
+      "phone": "+1-312-555-0166",
+      "tier": "standard",
+      "shippingAddress": {
+        "street": "233 S Wacker Dr",
+        "city": "Chicago",
+        "state": "IL",
+        "postalCode": "60606",
+        "country": "US"
+      },
+      "createdAt": "2026-11-14T23:20:08.527Z"
+    },
+    {
+      "customerId": "CUST-106",
+      "name": "Solstice Media Collective",
+      "email": "it@solsticemedia.com",
+      "phone": "+1-310-555-0115",
+      "tier": "vip",
+      "shippingAddress": {
+        "street": "1901 Avenue of the Stars",
+        "city": "Los Angeles",
+        "state": "CA",
+        "postalCode": "90067",
+        "country": "US"
+      },
+      "createdAt": "2026-11-17T01:20:08.527Z"
+    },
+    {
+      "customerId": "CUST-107",
+      "name": "Evergreen Health Partners",
+      "email": "purchasing@evergreenhealth.org",
+      "phone": "+1-206-555-0181",
+      "tier": "enterprise",
+      "shippingAddress": {
+        "street": "1201 Third Ave",
+        "city": "Seattle",
+        "state": "WA",
+        "postalCode": "98101",
+        "country": "US"
+      },
+      "createdAt": "2026-11-18T07:20:08.527Z"
+    },
+    {
+      "customerId": "CUST-108",
+      "name": "Priya Nair",
+      "email": "priya.nair@quantumpulse.dev",
+      "phone": "+1-404-555-0159",
+      "tier": "standard",
+      "shippingAddress": {
+        "street": "191 Peachtree St NE",
+        "city": "Atlanta",
+        "state": "GA",
+        "postalCode": "30303",
+        "country": "US"
+      },
+      "createdAt": "2026-11-19T23:20:08.527Z"
+    },
+    {
+      "customerId": "CUST-109",
+      "name": "Atlas Freight Analytics",
+      "email": "hardware@atlasfreight.io",
+      "phone": "+1-303-555-0137",
+      "tier": "enterprise",
+      "shippingAddress": {
+        "street": "1801 California St",
+        "city": "Denver",
+        "state": "CO",
+        "postalCode": "80202",
+        "country": "US"
+      },
+      "createdAt": "2026-11-21T15:20:08.527Z"
+    },
+    {
+      "customerId": "CUST-110",
+      "name": "Samuel Osei",
+      "email": "sosei@brightpathstudio.com",
+      "phone": "+1-646-555-0190",
+      "tier": "standard",
+      "shippingAddress": {
+        "street": "85 Broad St",
+        "city": "New York",
+        "state": "NY",
+        "postalCode": "10004",
+        "country": "US"
+      },
+      "createdAt": "2026-11-23T07:20:08.527Z"
+    },
+    {
+      "customerId": "CUST-111",
+      "name": "Beacon Legal Associates",
+      "email": "admin@beaconlegal.com",
+      "phone": "+1-202-555-0148",
+      "tier": "vip",
+      "shippingAddress": {
+        "street": "1401 Pennsylvania Ave NW",
+        "city": "Washington",
+        "state": "DC",
+        "postalCode": "20004",
+        "country": "US"
+      },
+      "createdAt": "2026-11-24T23:20:08.527Z"
+    },
+    {
+      "customerId": "CUST-112",
+      "name": "Cascade Engineering Co.",
+      "email": "orders@cascadeeng.com",
+      "phone": "+1-503-555-0177",
+      "tier": "enterprise",
+      "shippingAddress": {
+        "street": "1120 NW Couch St",
+        "city": "Portland",
+        "state": "OR",
+        "postalCode": "97209",
+        "country": "US"
+      },
+      "createdAt": "2026-11-27T01:20:08.527Z"
+    }
+  ],
+  "products": [
+    {
+      "productId": "PRD-01",
+      "sku": "SKU-PRO-4KMON",
+      "name": "UltraView 32\" 4K Studio Monitor",
+      "category": "Displays",
+      "unitPrice": 649,
+      "reorderThreshold": 15,
+      "reorderQuantity": 40,
+      "weightKg": 7.4,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-02",
+      "sku": "SKU-DOCK-TB4",
+      "name": "ThunderDock Pro TB4 Workstation Hub",
+      "category": "Peripherals",
+      "unitPrice": 289,
+      "reorderThreshold": 20,
+      "reorderQuantity": 50,
+      "weightKg": 0.9,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-03",
+      "sku": "SKU-KB-MECH75",
+      "name": "TactilePro 75% Aluminum Keyboard",
+      "category": "Input Devices",
+      "unitPrice": 179,
+      "reorderThreshold": 25,
+      "reorderQuantity": 60,
+      "weightKg": 1.2,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-04",
+      "sku": "SKU-CHAIR-ERG",
+      "name": "AeroMesh Ergonomic Task Chair",
+      "category": "Furniture",
+      "unitPrice": 540,
+      "reorderThreshold": 10,
+      "reorderQuantity": 25,
+      "weightKg": 18.5,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-05",
+      "sku": "SKU-DESK-STAND",
+      "name": "Apex Dual-Motor Standing Desk Frame",
+      "category": "Furniture",
+      "unitPrice": 480,
+      "reorderThreshold": 12,
+      "reorderQuantity": 30,
+      "weightKg": 26,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-06",
+      "sku": "SKU-CAM-4KAI",
+      "name": "ClearFrame 4K Conference Webcam",
+      "category": "Video & Audio",
+      "unitPrice": 215,
+      "reorderThreshold": 18,
+      "reorderQuantity": 45,
+      "weightKg": 0.4,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-07",
+      "sku": "SKU-ANC-HEAD",
+      "name": "StudioSilence ANC Wireless Headset",
+      "category": "Video & Audio",
+      "unitPrice": 310,
+      "reorderThreshold": 20,
+      "reorderQuantity": 50,
+      "weightKg": 0.35,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-08",
+      "sku": "SKU-NVME-4TB",
+      "name": "VaultDrive NVMe 4TB Enterprise SSD",
+      "category": "Storage",
+      "unitPrice": 395,
+      "reorderThreshold": 15,
+      "reorderQuantity": 40,
+      "weightKg": 0.2,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-09",
+      "sku": "SKU-NAS-8BAY",
+      "name": "CoreRack 8-Bay Rackmount NAS",
+      "category": "Networking",
+      "unitPrice": 1290,
+      "reorderThreshold": 6,
+      "reorderQuantity": 15,
+      "weightKg": 9.8,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-10",
+      "sku": "SKU-SW-24POE",
+      "name": "NetPulse 24-Port PoE+ Managed Switch",
+      "category": "Networking",
+      "unitPrice": 460,
+      "reorderThreshold": 10,
+      "reorderQuantity": 25,
+      "weightKg": 3.4,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-11",
+      "sku": "SKU-UPS-1500",
+      "name": "VoltGuard 1500VA Smart UPS",
+      "category": "Power",
+      "unitPrice": 275,
+      "reorderThreshold": 12,
+      "reorderQuantity": 30,
+      "weightKg": 12.6,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-12",
+      "sku": "SKU-BAR-LIGHT",
+      "name": "LumenArc Asymmetric Monitor Light Bar",
+      "category": "Accessories",
+      "unitPrice": 115,
+      "reorderThreshold": 30,
+      "reorderQuantity": 80,
+      "weightKg": 0.6,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-13",
+      "sku": "SKU-ARM-DUAL",
+      "name": "FlexMount Dual Gas-Spring Monitor Arm",
+      "category": "Accessories",
+      "unitPrice": 165,
+      "reorderThreshold": 22,
+      "reorderQuantity": 50,
+      "weightKg": 4.8,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-14",
+      "sku": "SKU-ROUTER-6E",
+      "name": "MeshWave Wi-Fi 6E Enterprise Access Point",
+      "category": "Networking",
+      "unitPrice": 340,
+      "reorderThreshold": 14,
+      "reorderQuantity": 35,
+      "weightKg": 1.1,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-15",
+      "sku": "SKU-MIC-USB",
+      "name": "VocalCast Broadcast Condenser Mic",
+      "category": "Video & Audio",
+      "unitPrice": 149,
+      "reorderThreshold": 20,
+      "reorderQuantity": 45,
+      "weightKg": 0.7,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-16",
+      "sku": "SKU-SCAN-DOC",
+      "name": "RapidSheet Duplex Document Scanner",
+      "category": "Peripherals",
+      "unitPrice": 420,
+      "reorderThreshold": 8,
+      "reorderQuantity": 20,
+      "weightKg": 3.2,
+      "status": "active",
+      "createdAt": "2026-10-29T07:20:08.527Z"
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "ORD1001",
+      "customerId": "CUST-101",
+      "customerName": "Meridian Architecture Group",
+      "products": [
+        {
+          "productId": "PRD-01",
+          "sku": "SKU-PRO-4KMON",
+          "productName": "UltraView 32\" 4K Studio Monitor",
+          "quantity": 2,
+          "unitPrice": 649
+        },
+        {
+          "productId": "PRD-13",
+          "sku": "SKU-ARM-DUAL",
+          "productName": "FlexMount Dual Gas-Spring Monitor Arm",
+          "quantity": 2,
+          "unitPrice": 165
+        }
+      ],
+      "quantities": [
+        2,
+        2
+      ],
+      "totalAmount": 1628,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "delivered",
+      "orderStatus": "delivered",
+      "assignedWarehouseId": "WH-EAST",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1001-1",
+          "timestamp": "2026-11-29T23:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1001 submitted for $1,628",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1001-2",
+          "timestamp": "2026-11-30T00:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: delivered · Payment: verified · Fulfilment: dispatched",
+          "status": "completed"
+        }
+      ],
+      "createdAt": "2026-11-29T23:20:08.528Z",
+      "updatedAt": "2026-11-30T00:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1002",
+      "customerId": "CUST-102",
+      "customerName": "Northstar FinTech Labs",
+      "products": [
+        {
+          "productId": "PRD-08",
+          "sku": "SKU-NVME-4TB",
+          "productName": "VaultDrive NVMe 4TB Enterprise SSD",
+          "quantity": 4,
+          "unitPrice": 395
+        }
+      ],
+      "quantities": [
+        4
+      ],
+      "totalAmount": 1580,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "delivered",
+      "orderStatus": "delivered",
+      "assignedWarehouseId": "WH-WEST",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1002-1",
+          "timestamp": "2026-11-30T07:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1002 submitted for $1,580",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1002-2",
+          "timestamp": "2026-11-30T08:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: delivered · Payment: verified · Fulfilment: dispatched",
+          "status": "completed"
+        }
+      ],
+      "createdAt": "2026-11-30T07:20:08.528Z",
+      "updatedAt": "2026-11-30T08:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1003",
+      "customerId": "CUST-103",
+      "customerName": "Hannah Lindqvist",
+      "products": [
+        {
+          "productId": "PRD-04",
+          "sku": "SKU-CHAIR-ERG",
+          "productName": "AeroMesh Ergonomic Task Chair",
+          "quantity": 2,
+          "unitPrice": 540
+        },
+        {
+          "productId": "PRD-05",
+          "sku": "SKU-DESK-STAND",
+          "productName": "Apex Dual-Motor Standing Desk Frame",
+          "quantity": 2,
+          "unitPrice": 480
+        }
+      ],
+      "quantities": [
+        2,
+        2
+      ],
+      "totalAmount": 2040,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "delivered",
+      "orderStatus": "delivered",
+      "assignedWarehouseId": "WH-CENTRAL",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1003-1",
+          "timestamp": "2026-11-30T19:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1003 submitted for $2,040",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1003-2",
+          "timestamp": "2026-11-30T20:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: delivered · Payment: verified · Fulfilment: dispatched",
+          "status": "completed"
+        }
+      ],
+      "createdAt": "2026-11-30T19:20:08.528Z",
+      "updatedAt": "2026-11-30T20:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1004",
+      "customerId": "CUST-104",
+      "customerName": "Cobalt Robotics Inc.",
+      "products": [
+        {
+          "productId": "PRD-10",
+          "sku": "SKU-SW-24POE",
+          "productName": "NetPulse 24-Port PoE+ Managed Switch",
+          "quantity": 3,
+          "unitPrice": 460
+        }
+      ],
+      "quantities": [
+        3
+      ],
+      "totalAmount": 1380,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "delivered",
+      "orderStatus": "delivered",
+      "assignedWarehouseId": "WH-EAST",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1004-1",
+          "timestamp": "2026-12-01T03:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1004 submitted for $1,380",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1004-2",
+          "timestamp": "2026-12-01T04:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: delivered · Payment: verified · Fulfilment: dispatched",
+          "status": "completed"
+        }
+      ],
+      "createdAt": "2026-12-01T03:20:08.528Z",
+      "updatedAt": "2026-12-01T04:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1005",
+      "customerId": "CUST-105",
+      "customerName": "David Kowalski",
+      "products": [
+        {
+          "productId": "PRD-03",
+          "sku": "SKU-KB-MECH75",
+          "productName": "TactilePro 75% Aluminum Keyboard",
+          "quantity": 5,
+          "unitPrice": 179
+        },
+        {
+          "productId": "PRD-12",
+          "sku": "SKU-BAR-LIGHT",
+          "productName": "LumenArc Asymmetric Monitor Light Bar",
+          "quantity": 5,
+          "unitPrice": 115
+        }
+      ],
+      "quantities": [
+        5,
+        5
+      ],
+      "totalAmount": 1470,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "delivered",
+      "orderStatus": "delivered",
+      "assignedWarehouseId": "WH-CENTRAL",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1005-1",
+          "timestamp": "2026-12-01T17:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1005 submitted for $1,470",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1005-2",
+          "timestamp": "2026-12-01T18:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: delivered · Payment: verified · Fulfilment: dispatched",
+          "status": "completed"
+        }
+      ],
+      "createdAt": "2026-12-01T17:20:08.528Z",
+      "updatedAt": "2026-12-01T18:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1006",
+      "customerId": "CUST-106",
+      "customerName": "Solstice Media Collective",
+      "products": [
+        {
+          "productId": "PRD-06",
+          "sku": "SKU-CAM-4KAI",
+          "productName": "ClearFrame 4K Conference Webcam",
+          "quantity": 4,
+          "unitPrice": 215
+        },
+        {
+          "productId": "PRD-15",
+          "sku": "SKU-MIC-USB",
+          "productName": "VocalCast Broadcast Condenser Mic",
+          "quantity": 4,
+          "unitPrice": 149
+        }
+      ],
+      "quantities": [
+        4,
+        4
+      ],
+      "totalAmount": 1456,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "delivered",
+      "orderStatus": "delivered",
+      "assignedWarehouseId": "WH-WEST",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1006-1",
+          "timestamp": "2026-12-02T01:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1006 submitted for $1,456",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1006-2",
+          "timestamp": "2026-12-02T02:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: delivered · Payment: verified · Fulfilment: dispatched",
+          "status": "completed"
+        }
+      ],
+      "createdAt": "2026-12-02T01:20:08.528Z",
+      "updatedAt": "2026-12-02T02:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1007",
+      "customerId": "CUST-107",
+      "customerName": "Evergreen Health Partners",
+      "products": [
+        {
+          "productId": "PRD-11",
+          "sku": "SKU-UPS-1500",
+          "productName": "VoltGuard 1500VA Smart UPS",
+          "quantity": 6,
+          "unitPrice": 275
+        }
+      ],
+      "quantities": [
+        6
+      ],
+      "totalAmount": 1650,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "delivered",
+      "orderStatus": "delivered",
+      "assignedWarehouseId": "WH-WEST",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1007-1",
+          "timestamp": "2026-12-02T07:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1007 submitted for $1,650",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1007-2",
+          "timestamp": "2026-12-02T08:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: delivered · Payment: verified · Fulfilment: dispatched",
+          "status": "completed"
+        }
+      ],
+      "createdAt": "2026-12-02T07:20:08.528Z",
+      "updatedAt": "2026-12-02T08:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1008",
+      "customerId": "CUST-108",
+      "customerName": "Priya Nair",
+      "products": [
+        {
+          "productId": "PRD-07",
+          "sku": "SKU-ANC-HEAD",
+          "productName": "StudioSilence ANC Wireless Headset",
+          "quantity": 3,
+          "unitPrice": 310
+        }
+      ],
+      "quantities": [
+        3
+      ],
+      "totalAmount": 930,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "delivered",
+      "orderStatus": "delivered",
+      "assignedWarehouseId": "WH-EAST",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1008-1",
+          "timestamp": "2026-12-02T15:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1008 submitted for $930",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1008-2",
+          "timestamp": "2026-12-02T16:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: delivered · Payment: verified · Fulfilment: dispatched",
+          "status": "completed"
+        }
+      ],
+      "createdAt": "2026-12-02T15:20:08.528Z",
+      "updatedAt": "2026-12-02T16:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1009",
+      "customerId": "CUST-109",
+      "customerName": "Atlas Freight Analytics",
+      "products": [
+        {
+          "productId": "PRD-14",
+          "sku": "SKU-ROUTER-6E",
+          "productName": "MeshWave Wi-Fi 6E Enterprise Access Point",
+          "quantity": 5,
+          "unitPrice": 340
+        }
+      ],
+      "quantities": [
+        5
+      ],
+      "totalAmount": 1700,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "delivered",
+      "orderStatus": "delivered",
+      "assignedWarehouseId": "WH-CENTRAL",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1009-1",
+          "timestamp": "2026-12-02T23:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1009 submitted for $1,700",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1009-2",
+          "timestamp": "2026-12-03T00:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: delivered · Payment: verified · Fulfilment: dispatched",
+          "status": "completed"
+        }
+      ],
+      "createdAt": "2026-12-02T23:20:08.528Z",
+      "updatedAt": "2026-12-03T00:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1010",
+      "customerId": "CUST-110",
+      "customerName": "Samuel Osei",
+      "products": [
+        {
+          "productId": "PRD-01",
+          "sku": "SKU-PRO-4KMON",
+          "productName": "UltraView 32\" 4K Studio Monitor",
+          "quantity": 1,
+          "unitPrice": 649
+        },
+        {
+          "productId": "PRD-03",
+          "sku": "SKU-KB-MECH75",
+          "productName": "TactilePro 75% Aluminum Keyboard",
+          "quantity": 1,
+          "unitPrice": 179
+        }
+      ],
+      "quantities": [
+        1,
+        1
+      ],
+      "totalAmount": 828,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "delivered",
+      "orderStatus": "delivered",
+      "assignedWarehouseId": "WH-EAST",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1010-1",
+          "timestamp": "2026-12-03T07:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1010 submitted for $828",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1010-2",
+          "timestamp": "2026-12-03T08:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: delivered · Payment: verified · Fulfilment: dispatched",
+          "status": "completed"
+        }
+      ],
+      "createdAt": "2026-12-03T07:20:08.528Z",
+      "updatedAt": "2026-12-03T08:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1011",
+      "customerId": "CUST-111",
+      "customerName": "Beacon Legal Associates",
+      "products": [
+        {
+          "productId": "PRD-16",
+          "sku": "SKU-SCAN-DOC",
+          "productName": "RapidSheet Duplex Document Scanner",
+          "quantity": 2,
+          "unitPrice": 420
+        }
+      ],
+      "quantities": [
+        2
+      ],
+      "totalAmount": 840,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "delivered",
+      "orderStatus": "delivered",
+      "assignedWarehouseId": "WH-EAST",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1011-1",
+          "timestamp": "2026-12-03T13:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1011 submitted for $840",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1011-2",
+          "timestamp": "2026-12-03T14:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: delivered · Payment: verified · Fulfilment: dispatched",
+          "status": "completed"
+        }
+      ],
+      "createdAt": "2026-12-03T13:20:08.528Z",
+      "updatedAt": "2026-12-03T14:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1012",
+      "customerId": "CUST-112",
+      "customerName": "Cascade Engineering Co.",
+      "products": [
+        {
+          "productId": "PRD-08",
+          "sku": "SKU-NVME-4TB",
+          "productName": "VaultDrive NVMe 4TB Enterprise SSD",
+          "quantity": 2,
+          "unitPrice": 395
+        },
+        {
+          "productId": "PRD-12",
+          "sku": "SKU-BAR-LIGHT",
+          "productName": "LumenArc Asymmetric Monitor Light Bar",
+          "quantity": 6,
+          "unitPrice": 115
+        }
+      ],
+      "quantities": [
+        2,
+        6
+      ],
+      "totalAmount": 1480,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "delivered",
+      "orderStatus": "delivered",
+      "assignedWarehouseId": "WH-WEST",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1012-1",
+          "timestamp": "2026-12-03T19:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1012 submitted for $1,480",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1012-2",
+          "timestamp": "2026-12-03T20:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: delivered · Payment: verified · Fulfilment: dispatched",
+          "status": "completed"
+        }
+      ],
+      "createdAt": "2026-12-03T19:20:08.528Z",
+      "updatedAt": "2026-12-03T20:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1013",
+      "customerId": "CUST-101",
+      "customerName": "Meridian Architecture Group",
+      "products": [
+        {
+          "productId": "PRD-05",
+          "sku": "SKU-DESK-STAND",
+          "productName": "Apex Dual-Motor Standing Desk Frame",
+          "quantity": 3,
+          "unitPrice": 480
+        }
+      ],
+      "quantities": [
+        3
+      ],
+      "totalAmount": 1440,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "in_transit",
+      "orderStatus": "shipped",
+      "assignedWarehouseId": "WH-EAST",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1013-1",
+          "timestamp": "2026-12-04T17:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1013 submitted for $1,440",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1013-2",
+          "timestamp": "2026-12-04T18:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: shipped · Payment: verified · Fulfilment: dispatched",
+          "status": "pending"
+        }
+      ],
+      "createdAt": "2026-12-04T17:20:08.528Z",
+      "updatedAt": "2026-12-04T18:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1014",
+      "customerId": "CUST-102",
+      "customerName": "Northstar FinTech Labs",
+      "products": [
+        {
+          "productId": "PRD-07",
+          "sku": "SKU-ANC-HEAD",
+          "productName": "StudioSilence ANC Wireless Headset",
+          "quantity": 4,
+          "unitPrice": 310
+        }
+      ],
+      "quantities": [
+        4
+      ],
+      "totalAmount": 1240,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "picking",
+      "deliveryStatus": "not_dispatched",
+      "orderStatus": "processing",
+      "assignedWarehouseId": "WH-WEST",
+      "isDemoRecord": true,
+      "notes": "Picking batch stalled at RNO-03 packing lane",
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1014-1",
+          "timestamp": "2026-12-04T09:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1014 submitted for $1,240",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1014-2",
+          "timestamp": "2026-12-04T11:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: processing · Payment: verified · Fulfilment: picking",
+          "status": "pending"
+        }
+      ],
+      "createdAt": "2026-12-04T09:20:08.528Z",
+      "updatedAt": "2026-12-04T11:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1015",
+      "customerId": "CUST-104",
+      "customerName": "Cobalt Robotics Inc.",
+      "products": [
+        {
+          "productId": "PRD-10",
+          "sku": "SKU-SW-24POE",
+          "productName": "NetPulse 24-Port PoE+ Managed Switch",
+          "quantity": 2,
+          "unitPrice": 460
+        }
+      ],
+      "quantities": [
+        2
+      ],
+      "totalAmount": 920,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "packed",
+      "deliveryStatus": "not_dispatched",
+      "orderStatus": "packed",
+      "assignedWarehouseId": "WH-EAST",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1015-1",
+          "timestamp": "2026-12-05T05:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1015 submitted for $920",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1015-2",
+          "timestamp": "2026-12-05T06:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: packed · Payment: verified · Fulfilment: packed",
+          "status": "pending"
+        }
+      ],
+      "createdAt": "2026-12-05T05:20:08.528Z",
+      "updatedAt": "2026-12-05T06:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1016",
+      "customerId": "CUST-105",
+      "customerName": "David Kowalski",
+      "products": [
+        {
+          "productId": "PRD-06",
+          "sku": "SKU-CAM-4KAI",
+          "productName": "ClearFrame 4K Conference Webcam",
+          "quantity": 3,
+          "unitPrice": 215
+        }
+      ],
+      "quantities": [
+        3
+      ],
+      "totalAmount": 645,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "in_transit",
+      "orderStatus": "shipped",
+      "assignedWarehouseId": "WH-CENTRAL",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1016-1",
+          "timestamp": "2026-12-04T21:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1016 submitted for $645",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1016-2",
+          "timestamp": "2026-12-04T22:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: shipped · Payment: verified · Fulfilment: dispatched",
+          "status": "pending"
+        }
+      ],
+      "createdAt": "2026-12-04T21:20:08.528Z",
+      "updatedAt": "2026-12-04T22:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1017",
+      "customerId": "CUST-108",
+      "customerName": "Priya Nair",
+      "products": [
+        {
+          "productId": "PRD-13",
+          "sku": "SKU-ARM-DUAL",
+          "productName": "FlexMount Dual Gas-Spring Monitor Arm",
+          "quantity": 4,
+          "unitPrice": 165
+        }
+      ],
+      "quantities": [
+        4
+      ],
+      "totalAmount": 660,
+      "paymentStatus": "pending",
+      "inventoryStatus": "unallocated",
+      "fulfilmentStatus": "awaiting",
+      "deliveryStatus": "not_dispatched",
+      "orderStatus": "pending",
+      "assignedWarehouseId": "WH-EAST",
+      "isDemoRecord": true,
+      "notes": "Awaiting ACH demo clearing",
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1017-1",
+          "timestamp": "2026-12-05T15:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1017 submitted for $660",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1017-2",
+          "timestamp": "2026-12-05T16:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: pending · Payment: pending · Fulfilment: awaiting",
+          "status": "pending"
+        }
+      ],
+      "createdAt": "2026-12-05T15:20:08.528Z",
+      "updatedAt": "2026-12-05T16:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1018",
+      "customerId": "CUST-110",
+      "customerName": "Samuel Osei",
+      "products": [
+        {
+          "productId": "PRD-15",
+          "sku": "SKU-MIC-USB",
+          "productName": "VocalCast Broadcast Condenser Mic",
+          "quantity": 2,
+          "unitPrice": 149
+        }
+      ],
+      "quantities": [
+        2
+      ],
+      "totalAmount": 298,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "assigned",
+      "deliveryStatus": "not_dispatched",
+      "orderStatus": "validated",
+      "assignedWarehouseId": "WH-EAST",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1018-1",
+          "timestamp": "2026-12-05T13:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1018 submitted for $298",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1018-2",
+          "timestamp": "2026-12-05T14:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: validated · Payment: verified · Fulfilment: assigned",
+          "status": "pending"
+        }
+      ],
+      "createdAt": "2026-12-05T13:20:08.528Z",
+      "updatedAt": "2026-12-05T14:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1019",
+      "customerId": "CUST-106",
+      "customerName": "Solstice Media Collective",
+      "products": [
+        {
+          "productId": "PRD-01",
+          "sku": "SKU-PRO-4KMON",
+          "productName": "UltraView 32\" 4K Studio Monitor",
+          "quantity": 2,
+          "unitPrice": 649
+        }
+      ],
+      "quantities": [
+        2
+      ],
+      "totalAmount": 1298,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "failed_delivery",
+      "orderStatus": "exception",
+      "assignedWarehouseId": "WH-WEST",
+      "isDemoRecord": true,
+      "notes": "Carrier could not access loading dock after 2 attempts",
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1019-1",
+          "timestamp": "2026-12-03T15:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1019 submitted for $1,298",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1019-2",
+          "timestamp": "2026-12-03T16:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: exception · Payment: verified · Fulfilment: dispatched",
+          "status": "warning"
+        }
+      ],
+      "createdAt": "2026-12-03T15:20:08.528Z",
+      "updatedAt": "2026-12-03T16:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1020",
+      "customerId": "CUST-109",
+      "customerName": "Atlas Freight Analytics",
+      "products": [
+        {
+          "productId": "PRD-14",
+          "sku": "SKU-ROUTER-6E",
+          "productName": "MeshWave Wi-Fi 6E Enterprise Access Point",
+          "quantity": 3,
+          "unitPrice": 340
+        }
+      ],
+      "quantities": [
+        3
+      ],
+      "totalAmount": 1020,
+      "paymentStatus": "failed",
+      "inventoryStatus": "unallocated",
+      "fulfilmentStatus": "halted",
+      "deliveryStatus": "not_dispatched",
+      "orderStatus": "exception",
+      "assignedWarehouseId": "WH-CENTRAL",
+      "isDemoRecord": true,
+      "notes": "Demo corporate card declined (insufficient credit limit)",
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1020-1",
+          "timestamp": "2026-12-05T01:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1020 submitted for $1,020",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1020-2",
+          "timestamp": "2026-12-05T02:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: exception · Payment: failed · Fulfilment: halted",
+          "status": "warning"
+        }
+      ],
+      "createdAt": "2026-12-05T01:20:08.528Z",
+      "updatedAt": "2026-12-05T02:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1021",
+      "customerId": "CUST-103",
+      "customerName": "Hannah Lindqvist",
+      "products": [
+        {
+          "productId": "PRD-11",
+          "sku": "SKU-UPS-1500",
+          "productName": "VoltGuard 1500VA Smart UPS",
+          "quantity": 2,
+          "unitPrice": 275
+        }
+      ],
+      "quantities": [
+        2
+      ],
+      "totalAmount": 550,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "packed",
+      "deliveryStatus": "not_dispatched",
+      "orderStatus": "packed",
+      "assignedWarehouseId": "WH-CENTRAL",
+      "isDemoRecord": true,
+      "notes": "Payment sync auto-recovered by OrderPilot Engine",
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1021-1",
+          "timestamp": "2026-12-04T23:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1021 submitted for $550",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1021-2",
+          "timestamp": "2026-12-05T00:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: packed · Payment: verified · Fulfilment: packed",
+          "status": "pending"
+        }
+      ],
+      "createdAt": "2026-12-04T23:20:08.528Z",
+      "updatedAt": "2026-12-05T00:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1022",
+      "customerId": "CUST-111",
+      "customerName": "Beacon Legal Associates",
+      "products": [
+        {
+          "productId": "PRD-04",
+          "sku": "SKU-CHAIR-ERG",
+          "productName": "AeroMesh Ergonomic Task Chair",
+          "quantity": 2,
+          "unitPrice": 540
+        }
+      ],
+      "quantities": [
+        2
+      ],
+      "totalAmount": 1080,
+      "paymentStatus": "mismatched",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "halted",
+      "deliveryStatus": "not_dispatched",
+      "orderStatus": "exception",
+      "assignedWarehouseId": "WH-EAST",
+      "isDemoRecord": true,
+      "notes": "Customer requested partial refund due to duplicate demo gateway charge",
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1022-1",
+          "timestamp": "2026-12-05T03:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1022 submitted for $1,080",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1022-2",
+          "timestamp": "2026-12-05T04:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: exception · Payment: mismatched · Fulfilment: halted",
+          "status": "warning"
+        }
+      ],
+      "createdAt": "2026-12-05T03:20:08.528Z",
+      "updatedAt": "2026-12-05T04:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1023",
+      "customerId": "CUST-107",
+      "customerName": "Evergreen Health Partners",
+      "products": [
+        {
+          "productId": "PRD-08",
+          "sku": "SKU-NVME-4TB",
+          "productName": "VaultDrive NVMe 4TB Enterprise SSD",
+          "quantity": 3,
+          "unitPrice": 395
+        }
+      ],
+      "quantities": [
+        3
+      ],
+      "totalAmount": 1185,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "in_transit",
+      "orderStatus": "shipped",
+      "assignedWarehouseId": "WH-WEST",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1023-1",
+          "timestamp": "2026-12-05T00:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1023 submitted for $1,185",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1023-2",
+          "timestamp": "2026-12-05T01:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: shipped · Payment: verified · Fulfilment: dispatched",
+          "status": "pending"
+        }
+      ],
+      "createdAt": "2026-12-05T00:20:08.528Z",
+      "updatedAt": "2026-12-05T01:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1024",
+      "customerId": "CUST-112",
+      "customerName": "Cascade Engineering Co.",
+      "products": [
+        {
+          "productId": "PRD-03",
+          "sku": "SKU-KB-MECH75",
+          "productName": "TactilePro 75% Aluminum Keyboard",
+          "quantity": 6,
+          "unitPrice": 179
+        }
+      ],
+      "quantities": [
+        6
+      ],
+      "totalAmount": 1074,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "assigned",
+      "deliveryStatus": "not_dispatched",
+      "orderStatus": "processing",
+      "assignedWarehouseId": "WH-WEST",
+      "isDemoRecord": true,
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1024-1",
+          "timestamp": "2026-12-05T09:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1024 submitted for $1,074",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1024-2",
+          "timestamp": "2026-12-05T10:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: processing · Payment: verified · Fulfilment: assigned",
+          "status": "pending"
+        }
+      ],
+      "createdAt": "2026-12-05T09:20:08.528Z",
+      "updatedAt": "2026-12-05T10:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1025",
+      "customerId": "CUST-101",
+      "customerName": "Meridian Architecture Group",
+      "products": [
+        {
+          "productId": "PRD-01",
+          "sku": "SKU-PRO-4KMON",
+          "productName": "UltraView 32\" 4K Studio Monitor",
+          "quantity": 2,
+          "unitPrice": 649
+        },
+        {
+          "productId": "PRD-03",
+          "sku": "SKU-KB-MECH75",
+          "productName": "TactilePro 75% Aluminum Keyboard",
+          "quantity": 2,
+          "unitPrice": 179
+        }
+      ],
+      "quantities": [
+        2,
+        2
+      ],
+      "totalAmount": 1656,
+      "paymentStatus": "pending",
+      "inventoryStatus": "unallocated",
+      "fulfilmentStatus": "awaiting",
+      "deliveryStatus": "not_dispatched",
+      "orderStatus": "pending",
+      "assignedWarehouseId": "WH-EAST",
+      "idempotencyKey": "IDEMP-ORD1025",
+      "isDemoRecord": true,
+      "notes": "Webhook missed: payment succeeded on demo gateway but order still pending",
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1025-1",
+          "timestamp": "2026-12-05T07:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1025 submitted for $1,656",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1025-2",
+          "timestamp": "2026-12-05T07:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: pending · Payment: pending · Fulfilment: awaiting",
+          "status": "pending"
+        }
+      ],
+      "createdAt": "2026-12-05T07:20:08.528Z",
+      "updatedAt": "2026-12-05T07:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1026",
+      "customerId": "CUST-104",
+      "customerName": "Cobalt Robotics Inc.",
+      "products": [
+        {
+          "productId": "PRD-02",
+          "sku": "SKU-DOCK-TB4",
+          "productName": "ThunderDock Pro TB4 Workstation Hub",
+          "quantity": 5,
+          "unitPrice": 289
+        }
+      ],
+      "quantities": [
+        5
+      ],
+      "totalAmount": 1445,
+      "paymentStatus": "verified",
+      "inventoryStatus": "shortage",
+      "fulfilmentStatus": "halted",
+      "deliveryStatus": "not_dispatched",
+      "orderStatus": "exception",
+      "assignedWarehouseId": "WH-EAST",
+      "idempotencyKey": "IDEMP-ORD1026",
+      "isDemoRecord": true,
+      "notes": "Primary WH-EAST out of available stock for SKU-DOCK-TB4; check alternate hubs",
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1026-1",
+          "timestamp": "2026-12-05T10:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1026 submitted for $1,445",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1026-2",
+          "timestamp": "2026-12-05T11:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: exception · Payment: verified · Fulfilment: halted",
+          "status": "warning"
+        }
+      ],
+      "createdAt": "2026-12-05T10:20:08.528Z",
+      "updatedAt": "2026-12-05T11:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1027",
+      "customerId": "CUST-105",
+      "customerName": "David Kowalski",
+      "products": [
+        {
+          "productId": "PRD-05",
+          "sku": "SKU-DESK-STAND",
+          "productName": "Apex Dual-Motor Standing Desk Frame",
+          "quantity": 2,
+          "unitPrice": 480
+        }
+      ],
+      "quantities": [
+        2
+      ],
+      "totalAmount": 960,
+      "paymentStatus": "verified",
+      "inventoryStatus": "allocated",
+      "fulfilmentStatus": "dispatched",
+      "deliveryStatus": "delayed",
+      "orderStatus": "shipped",
+      "assignedWarehouseId": "WH-CENTRAL",
+      "idempotencyKey": "IDEMP-ORD1027",
+      "isDemoRecord": true,
+      "notes": "Carrier hub weather delay exceeded 18h SLA",
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1027-1",
+          "timestamp": "2026-12-03T03:20:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1027 submitted for $960",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1027-2",
+          "timestamp": "2026-12-03T04:20:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: shipped · Payment: verified · Fulfilment: dispatched",
+          "status": "pending"
+        }
+      ],
+      "createdAt": "2026-12-03T03:20:08.528Z",
+      "updatedAt": "2026-12-03T04:20:08.528Z"
+    },
+    {
+      "orderId": "ORD1028",
+      "customerId": "CUST-112",
+      "customerName": "Cascade Engineering Co.",
+      "products": [
+        {
+          "productId": "PRD-03",
+          "sku": "SKU-KB-MECH75",
+          "productName": "TactilePro 75% Aluminum Keyboard",
+          "quantity": 6,
+          "unitPrice": 179
+        }
+      ],
+      "quantities": [
+        6
+      ],
+      "totalAmount": 1074,
+      "paymentStatus": "duplicate_detected",
+      "inventoryStatus": "unallocated",
+      "fulfilmentStatus": "halted",
+      "deliveryStatus": "not_dispatched",
+      "orderStatus": "exception",
+      "assignedWarehouseId": "WH-WEST",
+      "duplicateOfOrderId": "ORD1024",
+      "isDemoRecord": true,
+      "notes": "Submitted 12 minutes after ORD1024 with identical customer & SKU quantities",
+      "timeline": [
+        {
+          "eventId": "EVT-ORD1028-1",
+          "timestamp": "2026-12-05T09:32:08.528Z",
+          "stage": "Order Intake",
+          "actor": "Order Intake Gateway",
+          "summary": "Order ORD1028 submitted for $1,074",
+          "status": "completed"
+        },
+        {
+          "eventId": "EVT-ORD1028-2",
+          "timestamp": "2026-12-05T10:32:08.528Z",
+          "stage": "Current State",
+          "actor": "OrderPilot Operations",
+          "summary": "Order status: exception · Payment: duplicate_detected · Fulfilment: halted",
+          "status": "warning"
+        }
+      ],
+      "createdAt": "2026-12-05T09:32:08.528Z",
+      "updatedAt": "2026-12-05T10:32:08.528Z"
+    }
+  ],
+  "inventory": [
+    {
+      "inventoryId": "INV-PRD-01-WH-EAST",
+      "productId": "PRD-01",
+      "sku": "SKU-PRO-4KMON",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 48,
+      "reservedQuantity": 2,
+      "availableQuantity": 46,
+      "reorderThreshold": 15,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-01-WH-CENTRAL",
+      "productId": "PRD-01",
+      "sku": "SKU-PRO-4KMON",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 34,
+      "reservedQuantity": 2,
+      "availableQuantity": 32,
+      "reorderThreshold": 15,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-01-WH-WEST",
+      "productId": "PRD-01",
+      "sku": "SKU-PRO-4KMON",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 52,
+      "reservedQuantity": 2,
+      "availableQuantity": 50,
+      "reorderThreshold": 15,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-02-WH-EAST",
+      "productId": "PRD-02",
+      "sku": "SKU-DOCK-TB4",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 2,
+      "reservedQuantity": 2,
+      "availableQuantity": 0,
+      "reorderThreshold": 20,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-02-WH-CENTRAL",
+      "productId": "PRD-02",
+      "sku": "SKU-DOCK-TB4",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 6,
+      "reservedQuantity": 2,
+      "availableQuantity": 4,
+      "reorderThreshold": 20,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-02-WH-WEST",
+      "productId": "PRD-02",
+      "sku": "SKU-DOCK-TB4",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 46,
+      "reservedQuantity": 4,
+      "availableQuantity": 42,
+      "reorderThreshold": 20,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-03-WH-EAST",
+      "productId": "PRD-03",
+      "sku": "SKU-KB-MECH75",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 85,
+      "reservedQuantity": 2,
+      "availableQuantity": 83,
+      "reorderThreshold": 25,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-03-WH-CENTRAL",
+      "productId": "PRD-03",
+      "sku": "SKU-KB-MECH75",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 62,
+      "reservedQuantity": 2,
+      "availableQuantity": 60,
+      "reorderThreshold": 25,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-03-WH-WEST",
+      "productId": "PRD-03",
+      "sku": "SKU-KB-MECH75",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 70,
+      "reservedQuantity": 2,
+      "availableQuantity": 68,
+      "reorderThreshold": 25,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-04-WH-EAST",
+      "productId": "PRD-04",
+      "sku": "SKU-CHAIR-ERG",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 18,
+      "reservedQuantity": 2,
+      "availableQuantity": 16,
+      "reorderThreshold": 10,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-04-WH-CENTRAL",
+      "productId": "PRD-04",
+      "sku": "SKU-CHAIR-ERG",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 24,
+      "reservedQuantity": 2,
+      "availableQuantity": 22,
+      "reorderThreshold": 10,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-04-WH-WEST",
+      "productId": "PRD-04",
+      "sku": "SKU-CHAIR-ERG",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 16,
+      "reservedQuantity": 2,
+      "availableQuantity": 14,
+      "reorderThreshold": 10,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-05-WH-EAST",
+      "productId": "PRD-05",
+      "sku": "SKU-DESK-STAND",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 22,
+      "reservedQuantity": 2,
+      "availableQuantity": 20,
+      "reorderThreshold": 12,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-05-WH-CENTRAL",
+      "productId": "PRD-05",
+      "sku": "SKU-DESK-STAND",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 19,
+      "reservedQuantity": 2,
+      "availableQuantity": 17,
+      "reorderThreshold": 12,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-05-WH-WEST",
+      "productId": "PRD-05",
+      "sku": "SKU-DESK-STAND",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 25,
+      "reservedQuantity": 2,
+      "availableQuantity": 23,
+      "reorderThreshold": 12,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-06-WH-EAST",
+      "productId": "PRD-06",
+      "sku": "SKU-CAM-4KAI",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 40,
+      "reservedQuantity": 2,
+      "availableQuantity": 38,
+      "reorderThreshold": 18,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-06-WH-CENTRAL",
+      "productId": "PRD-06",
+      "sku": "SKU-CAM-4KAI",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 31,
+      "reservedQuantity": 2,
+      "availableQuantity": 29,
+      "reorderThreshold": 18,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-06-WH-WEST",
+      "productId": "PRD-06",
+      "sku": "SKU-CAM-4KAI",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 44,
+      "reservedQuantity": 2,
+      "availableQuantity": 42,
+      "reorderThreshold": 18,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-07-WH-EAST",
+      "productId": "PRD-07",
+      "sku": "SKU-ANC-HEAD",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 55,
+      "reservedQuantity": 2,
+      "availableQuantity": 53,
+      "reorderThreshold": 20,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-07-WH-CENTRAL",
+      "productId": "PRD-07",
+      "sku": "SKU-ANC-HEAD",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 42,
+      "reservedQuantity": 2,
+      "availableQuantity": 40,
+      "reorderThreshold": 20,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-07-WH-WEST",
+      "productId": "PRD-07",
+      "sku": "SKU-ANC-HEAD",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 38,
+      "reservedQuantity": 2,
+      "availableQuantity": 36,
+      "reorderThreshold": 20,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-08-WH-EAST",
+      "productId": "PRD-08",
+      "sku": "SKU-NVME-4TB",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 32,
+      "reservedQuantity": 2,
+      "availableQuantity": 30,
+      "reorderThreshold": 15,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-08-WH-CENTRAL",
+      "productId": "PRD-08",
+      "sku": "SKU-NVME-4TB",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 28,
+      "reservedQuantity": 2,
+      "availableQuantity": 26,
+      "reorderThreshold": 15,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-08-WH-WEST",
+      "productId": "PRD-08",
+      "sku": "SKU-NVME-4TB",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 35,
+      "reservedQuantity": 2,
+      "availableQuantity": 33,
+      "reorderThreshold": 15,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-09-WH-EAST",
+      "productId": "PRD-09",
+      "sku": "SKU-NAS-8BAY",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 3,
+      "reservedQuantity": 1,
+      "availableQuantity": 2,
+      "reorderThreshold": 6,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-09-WH-CENTRAL",
+      "productId": "PRD-09",
+      "sku": "SKU-NAS-8BAY",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 2,
+      "reservedQuantity": 0,
+      "availableQuantity": 2,
+      "reorderThreshold": 6,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-09-WH-WEST",
+      "productId": "PRD-09",
+      "sku": "SKU-NAS-8BAY",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 4,
+      "reservedQuantity": 1,
+      "availableQuantity": 3,
+      "reorderThreshold": 6,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-10-WH-EAST",
+      "productId": "PRD-10",
+      "sku": "SKU-SW-24POE",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 26,
+      "reservedQuantity": 2,
+      "availableQuantity": 24,
+      "reorderThreshold": 10,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-10-WH-CENTRAL",
+      "productId": "PRD-10",
+      "sku": "SKU-SW-24POE",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 21,
+      "reservedQuantity": 2,
+      "availableQuantity": 19,
+      "reorderThreshold": 10,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-10-WH-WEST",
+      "productId": "PRD-10",
+      "sku": "SKU-SW-24POE",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 18,
+      "reservedQuantity": 2,
+      "availableQuantity": 16,
+      "reorderThreshold": 10,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-11-WH-EAST",
+      "productId": "PRD-11",
+      "sku": "SKU-UPS-1500",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 19,
+      "reservedQuantity": 2,
+      "availableQuantity": 17,
+      "reorderThreshold": 12,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-11-WH-CENTRAL",
+      "productId": "PRD-11",
+      "sku": "SKU-UPS-1500",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 24,
+      "reservedQuantity": 2,
+      "availableQuantity": 22,
+      "reorderThreshold": 12,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-11-WH-WEST",
+      "productId": "PRD-11",
+      "sku": "SKU-UPS-1500",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 22,
+      "reservedQuantity": 2,
+      "availableQuantity": 20,
+      "reorderThreshold": 12,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-12-WH-EAST",
+      "productId": "PRD-12",
+      "sku": "SKU-BAR-LIGHT",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 90,
+      "reservedQuantity": 2,
+      "availableQuantity": 88,
+      "reorderThreshold": 30,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-12-WH-CENTRAL",
+      "productId": "PRD-12",
+      "sku": "SKU-BAR-LIGHT",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 75,
+      "reservedQuantity": 2,
+      "availableQuantity": 73,
+      "reorderThreshold": 30,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-12-WH-WEST",
+      "productId": "PRD-12",
+      "sku": "SKU-BAR-LIGHT",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 82,
+      "reservedQuantity": 2,
+      "availableQuantity": 80,
+      "reorderThreshold": 30,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-13-WH-EAST",
+      "productId": "PRD-13",
+      "sku": "SKU-ARM-DUAL",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 44,
+      "reservedQuantity": 2,
+      "availableQuantity": 42,
+      "reorderThreshold": 22,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-13-WH-CENTRAL",
+      "productId": "PRD-13",
+      "sku": "SKU-ARM-DUAL",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 39,
+      "reservedQuantity": 2,
+      "availableQuantity": 37,
+      "reorderThreshold": 22,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-13-WH-WEST",
+      "productId": "PRD-13",
+      "sku": "SKU-ARM-DUAL",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 41,
+      "reservedQuantity": 2,
+      "availableQuantity": 39,
+      "reorderThreshold": 22,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-14-WH-EAST",
+      "productId": "PRD-14",
+      "sku": "SKU-ROUTER-6E",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 28,
+      "reservedQuantity": 2,
+      "availableQuantity": 26,
+      "reorderThreshold": 14,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-14-WH-CENTRAL",
+      "productId": "PRD-14",
+      "sku": "SKU-ROUTER-6E",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 33,
+      "reservedQuantity": 2,
+      "availableQuantity": 31,
+      "reorderThreshold": 14,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-14-WH-WEST",
+      "productId": "PRD-14",
+      "sku": "SKU-ROUTER-6E",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 27,
+      "reservedQuantity": 2,
+      "availableQuantity": 25,
+      "reorderThreshold": 14,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-15-WH-EAST",
+      "productId": "PRD-15",
+      "sku": "SKU-MIC-USB",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 52,
+      "reservedQuantity": 2,
+      "availableQuantity": 50,
+      "reorderThreshold": 20,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-15-WH-CENTRAL",
+      "productId": "PRD-15",
+      "sku": "SKU-MIC-USB",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 40,
+      "reservedQuantity": 2,
+      "availableQuantity": 38,
+      "reorderThreshold": 20,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-15-WH-WEST",
+      "productId": "PRD-15",
+      "sku": "SKU-MIC-USB",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 48,
+      "reservedQuantity": 2,
+      "availableQuantity": 46,
+      "reorderThreshold": 20,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-16-WH-EAST",
+      "productId": "PRD-16",
+      "sku": "SKU-SCAN-DOC",
+      "warehouseId": "WH-EAST",
+      "totalQuantity": 4,
+      "reservedQuantity": 2,
+      "availableQuantity": 2,
+      "reorderThreshold": 8,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-16-WH-CENTRAL",
+      "productId": "PRD-16",
+      "sku": "SKU-SCAN-DOC",
+      "warehouseId": "WH-CENTRAL",
+      "totalQuantity": 5,
+      "reservedQuantity": 1,
+      "availableQuantity": 4,
+      "reorderThreshold": 8,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    },
+    {
+      "inventoryId": "INV-PRD-16-WH-WEST",
+      "productId": "PRD-16",
+      "sku": "SKU-SCAN-DOC",
+      "warehouseId": "WH-WEST",
+      "totalQuantity": 19,
+      "reservedQuantity": 2,
+      "availableQuantity": 17,
+      "reorderThreshold": 8,
+      "updatedAt": "2026-12-05T17:20:08.527Z"
+    }
+  ],
+  "warehouses": [
+    {
+      "warehouseId": "WH-EAST",
+      "code": "EWR-01",
+      "name": "Northeast Distribution Hub",
+      "region": "US-East",
+      "city": "Newark",
+      "state": "NJ",
+      "capacityUnits": 25000,
+      "carrierCutoffHour": 17,
+      "status": "operational"
+    },
+    {
+      "warehouseId": "WH-CENTRAL",
+      "code": "DFW-02",
+      "name": "Central Logistics Center",
+      "region": "US-Central",
+      "city": "Dallas",
+      "state": "TX",
+      "capacityUnits": 32000,
+      "carrierCutoffHour": 18,
+      "status": "operational"
+    },
+    {
+      "warehouseId": "WH-WEST",
+      "code": "RNO-03",
+      "name": "Pacific Fulfillment Facility",
+      "region": "US-West",
+      "city": "Reno",
+      "state": "NV",
+      "capacityUnits": 28000,
+      "carrierCutoffHour": 16,
+      "status": "operational"
+    }
+  ],
+  "payments": [
+    {
+      "paymentId": "PAY-2001",
+      "orderId": "ORD1001",
+      "customerId": "CUST-101",
+      "amount": 1628,
+      "orderTotalSnapshot": 1628,
+      "currency": "USD",
+      "method": "corporate_card",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10001",
+      "createdAt": "2026-11-29T23:20:08.528Z",
+      "updatedAt": "2026-11-30T00:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2002",
+      "orderId": "ORD1002",
+      "customerId": "CUST-102",
+      "amount": 1580,
+      "orderTotalSnapshot": 1580,
+      "currency": "USD",
+      "method": "ach_transfer",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10002",
+      "createdAt": "2026-11-30T07:20:08.528Z",
+      "updatedAt": "2026-11-30T08:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2003",
+      "orderId": "ORD1003",
+      "customerId": "CUST-103",
+      "amount": 2040,
+      "orderTotalSnapshot": 2040,
+      "currency": "USD",
+      "method": "wire_demo",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10003",
+      "createdAt": "2026-11-30T19:20:08.528Z",
+      "updatedAt": "2026-11-30T20:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2004",
+      "orderId": "ORD1004",
+      "customerId": "CUST-104",
+      "amount": 1380,
+      "orderTotalSnapshot": 1380,
+      "currency": "USD",
+      "method": "corporate_card",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10004",
+      "createdAt": "2026-12-01T03:20:08.528Z",
+      "updatedAt": "2026-12-01T04:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2005",
+      "orderId": "ORD1005",
+      "customerId": "CUST-105",
+      "amount": 1470,
+      "orderTotalSnapshot": 1470,
+      "currency": "USD",
+      "method": "ach_transfer",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10005",
+      "createdAt": "2026-12-01T17:20:08.528Z",
+      "updatedAt": "2026-12-01T18:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2006",
+      "orderId": "ORD1006",
+      "customerId": "CUST-106",
+      "amount": 1456,
+      "orderTotalSnapshot": 1456,
+      "currency": "USD",
+      "method": "wire_demo",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10006",
+      "createdAt": "2026-12-02T01:20:08.528Z",
+      "updatedAt": "2026-12-02T02:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2007",
+      "orderId": "ORD1007",
+      "customerId": "CUST-107",
+      "amount": 1650,
+      "orderTotalSnapshot": 1650,
+      "currency": "USD",
+      "method": "corporate_card",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10007",
+      "createdAt": "2026-12-02T07:20:08.528Z",
+      "updatedAt": "2026-12-02T08:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2008",
+      "orderId": "ORD1008",
+      "customerId": "CUST-108",
+      "amount": 930,
+      "orderTotalSnapshot": 930,
+      "currency": "USD",
+      "method": "ach_transfer",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10008",
+      "createdAt": "2026-12-02T15:20:08.528Z",
+      "updatedAt": "2026-12-02T16:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2009",
+      "orderId": "ORD1009",
+      "customerId": "CUST-109",
+      "amount": 1700,
+      "orderTotalSnapshot": 1700,
+      "currency": "USD",
+      "method": "wire_demo",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10009",
+      "createdAt": "2026-12-02T23:20:08.528Z",
+      "updatedAt": "2026-12-03T00:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2010",
+      "orderId": "ORD1010",
+      "customerId": "CUST-110",
+      "amount": 828,
+      "orderTotalSnapshot": 828,
+      "currency": "USD",
+      "method": "corporate_card",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10010",
+      "createdAt": "2026-12-03T07:20:08.528Z",
+      "updatedAt": "2026-12-03T08:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2011",
+      "orderId": "ORD1011",
+      "customerId": "CUST-111",
+      "amount": 840,
+      "orderTotalSnapshot": 840,
+      "currency": "USD",
+      "method": "ach_transfer",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10011",
+      "createdAt": "2026-12-03T13:20:08.528Z",
+      "updatedAt": "2026-12-03T14:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2012",
+      "orderId": "ORD1012",
+      "customerId": "CUST-112",
+      "amount": 1480,
+      "orderTotalSnapshot": 1480,
+      "currency": "USD",
+      "method": "wire_demo",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10012",
+      "createdAt": "2026-12-03T19:20:08.528Z",
+      "updatedAt": "2026-12-03T20:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2013",
+      "orderId": "ORD1013",
+      "customerId": "CUST-101",
+      "amount": 1440,
+      "orderTotalSnapshot": 1440,
+      "currency": "USD",
+      "method": "corporate_card",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10013",
+      "createdAt": "2026-12-04T17:20:08.528Z",
+      "updatedAt": "2026-12-04T18:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2014",
+      "orderId": "ORD1014",
+      "customerId": "CUST-102",
+      "amount": 1240,
+      "orderTotalSnapshot": 1240,
+      "currency": "USD",
+      "method": "ach_transfer",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10014",
+      "createdAt": "2026-12-04T09:20:08.528Z",
+      "updatedAt": "2026-12-04T11:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2015",
+      "orderId": "ORD1015",
+      "customerId": "CUST-104",
+      "amount": 920,
+      "orderTotalSnapshot": 920,
+      "currency": "USD",
+      "method": "wire_demo",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10015",
+      "createdAt": "2026-12-05T05:20:08.528Z",
+      "updatedAt": "2026-12-05T06:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2016",
+      "orderId": "ORD1016",
+      "customerId": "CUST-105",
+      "amount": 645,
+      "orderTotalSnapshot": 645,
+      "currency": "USD",
+      "method": "corporate_card",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10016",
+      "createdAt": "2026-12-04T21:20:08.528Z",
+      "updatedAt": "2026-12-04T22:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2017",
+      "orderId": "ORD1017",
+      "customerId": "CUST-108",
+      "amount": 660,
+      "orderTotalSnapshot": 660,
+      "currency": "USD",
+      "method": "ach_transfer",
+      "status": "pending",
+      "verified": false,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10017",
+      "createdAt": "2026-12-05T15:20:08.528Z",
+      "updatedAt": "2026-12-05T16:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2018",
+      "orderId": "ORD1018",
+      "customerId": "CUST-110",
+      "amount": 298,
+      "orderTotalSnapshot": 298,
+      "currency": "USD",
+      "method": "wire_demo",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10018",
+      "createdAt": "2026-12-05T13:20:08.528Z",
+      "updatedAt": "2026-12-05T14:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2019",
+      "orderId": "ORD1019",
+      "customerId": "CUST-106",
+      "amount": 1298,
+      "orderTotalSnapshot": 1298,
+      "currency": "USD",
+      "method": "corporate_card",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10019",
+      "createdAt": "2026-12-03T15:20:08.528Z",
+      "updatedAt": "2026-12-03T16:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2020",
+      "orderId": "ORD1020",
+      "customerId": "CUST-109",
+      "amount": 1020,
+      "orderTotalSnapshot": 1020,
+      "currency": "USD",
+      "method": "ach_transfer",
+      "status": "failed",
+      "verified": false,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10020",
+      "failureReason": "Card authorization declined by simulated issuer (code: 51)",
+      "createdAt": "2026-12-05T01:20:08.528Z",
+      "updatedAt": "2026-12-05T02:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2021",
+      "orderId": "ORD1021",
+      "customerId": "CUST-103",
+      "amount": 550,
+      "orderTotalSnapshot": 550,
+      "currency": "USD",
+      "method": "wire_demo",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10021",
+      "createdAt": "2026-12-04T23:20:08.528Z",
+      "updatedAt": "2026-12-05T00:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2022",
+      "orderId": "ORD1022",
+      "customerId": "CUST-111",
+      "amount": 1080,
+      "orderTotalSnapshot": 1080,
+      "currency": "USD",
+      "method": "corporate_card",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": true,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10022",
+      "createdAt": "2026-12-05T03:20:08.528Z",
+      "updatedAt": "2026-12-05T04:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2023",
+      "orderId": "ORD1023",
+      "customerId": "CUST-107",
+      "amount": 1185,
+      "orderTotalSnapshot": 1185,
+      "currency": "USD",
+      "method": "ach_transfer",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10023",
+      "createdAt": "2026-12-05T00:20:08.528Z",
+      "updatedAt": "2026-12-05T01:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2024",
+      "orderId": "ORD1024",
+      "customerId": "CUST-112",
+      "amount": 1074,
+      "orderTotalSnapshot": 1074,
+      "currency": "USD",
+      "method": "wire_demo",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10024",
+      "createdAt": "2026-12-05T09:20:08.528Z",
+      "updatedAt": "2026-12-05T10:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2025",
+      "orderId": "ORD1025",
+      "customerId": "CUST-101",
+      "amount": 1656,
+      "orderTotalSnapshot": 1656,
+      "currency": "USD",
+      "method": "corporate_card",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": true,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10025",
+      "createdAt": "2026-12-05T07:20:08.528Z",
+      "updatedAt": "2026-12-05T07:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2026",
+      "orderId": "ORD1026",
+      "customerId": "CUST-104",
+      "amount": 1445,
+      "orderTotalSnapshot": 1445,
+      "currency": "USD",
+      "method": "ach_transfer",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10026",
+      "createdAt": "2026-12-05T10:20:08.528Z",
+      "updatedAt": "2026-12-05T11:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2027",
+      "orderId": "ORD1027",
+      "customerId": "CUST-105",
+      "amount": 960,
+      "orderTotalSnapshot": 960,
+      "currency": "USD",
+      "method": "wire_demo",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10027",
+      "createdAt": "2026-12-03T03:20:08.528Z",
+      "updatedAt": "2026-12-03T04:20:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2028",
+      "orderId": "ORD1028",
+      "customerId": "CUST-112",
+      "amount": 1074,
+      "orderTotalSnapshot": 1074,
+      "currency": "USD",
+      "method": "corporate_card",
+      "status": "succeeded",
+      "verified": false,
+      "mismatchDetected": false,
+      "duplicateOfPaymentId": "PAY-2024",
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10028",
+      "createdAt": "2026-12-05T09:32:08.528Z",
+      "updatedAt": "2026-12-05T10:32:08.528Z"
+    },
+    {
+      "paymentId": "PAY-2099",
+      "orderId": "ORD1022",
+      "customerId": "CUST-111",
+      "amount": 1080,
+      "orderTotalSnapshot": 1080,
+      "currency": "USD",
+      "method": "corporate_card",
+      "status": "succeeded",
+      "verified": false,
+      "mismatchDetected": true,
+      "duplicateOfPaymentId": "PAY-2022",
+      "isDemoTransaction": true,
+      "gatewayRef": "DEMO-GW-10099-DUP",
+      "createdAt": "2026-12-05T03:32:08.528Z",
+      "updatedAt": "2026-12-05T03:32:08.528Z"
+    }
+  ],
+  "shipments": [
+    {
+      "shipmentId": "SHP-3001",
+      "orderId": "ORD1001",
+      "warehouseId": "WH-EAST",
+      "carrier": "FedEx Priority Freight",
+      "trackingNumber": "OP-TRK-880010",
+      "status": "delivered",
+      "estimatedDelivery": "2026-12-05T07:20:08.528Z",
+      "actualDelivery": "2026-12-05T09:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": true,
+      "lastNotificationSummary": "Delivery confirmation sent",
+      "createdAt": "2026-11-29T23:20:08.528Z",
+      "updatedAt": "2026-11-30T00:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3002",
+      "orderId": "ORD1002",
+      "warehouseId": "WH-WEST",
+      "carrier": "UPS Supply Chain",
+      "trackingNumber": "OP-TRK-880011",
+      "status": "delivered",
+      "estimatedDelivery": "2026-12-05T07:20:08.528Z",
+      "actualDelivery": "2026-12-05T09:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": true,
+      "lastNotificationSummary": "Delivery confirmation sent",
+      "createdAt": "2026-11-30T07:20:08.528Z",
+      "updatedAt": "2026-11-30T08:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3003",
+      "orderId": "ORD1003",
+      "warehouseId": "WH-CENTRAL",
+      "carrier": "FedEx Priority Freight",
+      "trackingNumber": "OP-TRK-880012",
+      "status": "delivered",
+      "estimatedDelivery": "2026-12-05T07:20:08.528Z",
+      "actualDelivery": "2026-12-05T09:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": true,
+      "lastNotificationSummary": "Delivery confirmation sent",
+      "createdAt": "2026-11-30T19:20:08.528Z",
+      "updatedAt": "2026-11-30T20:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3004",
+      "orderId": "ORD1004",
+      "warehouseId": "WH-EAST",
+      "carrier": "UPS Supply Chain",
+      "trackingNumber": "OP-TRK-880013",
+      "status": "delivered",
+      "estimatedDelivery": "2026-12-05T07:20:08.528Z",
+      "actualDelivery": "2026-12-05T09:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": true,
+      "lastNotificationSummary": "Delivery confirmation sent",
+      "createdAt": "2026-12-01T03:20:08.528Z",
+      "updatedAt": "2026-12-01T04:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3005",
+      "orderId": "ORD1005",
+      "warehouseId": "WH-CENTRAL",
+      "carrier": "FedEx Priority Freight",
+      "trackingNumber": "OP-TRK-880014",
+      "status": "delivered",
+      "estimatedDelivery": "2026-12-05T07:20:08.528Z",
+      "actualDelivery": "2026-12-05T09:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": true,
+      "lastNotificationSummary": "Delivery confirmation sent",
+      "createdAt": "2026-12-01T17:20:08.528Z",
+      "updatedAt": "2026-12-01T18:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3006",
+      "orderId": "ORD1006",
+      "warehouseId": "WH-WEST",
+      "carrier": "UPS Supply Chain",
+      "trackingNumber": "OP-TRK-880015",
+      "status": "delivered",
+      "estimatedDelivery": "2026-12-05T07:20:08.528Z",
+      "actualDelivery": "2026-12-05T09:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": true,
+      "lastNotificationSummary": "Delivery confirmation sent",
+      "createdAt": "2026-12-02T01:20:08.528Z",
+      "updatedAt": "2026-12-02T02:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3007",
+      "orderId": "ORD1007",
+      "warehouseId": "WH-WEST",
+      "carrier": "FedEx Priority Freight",
+      "trackingNumber": "OP-TRK-880016",
+      "status": "delivered",
+      "estimatedDelivery": "2026-12-05T07:20:08.528Z",
+      "actualDelivery": "2026-12-05T09:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": true,
+      "lastNotificationSummary": "Delivery confirmation sent",
+      "createdAt": "2026-12-02T07:20:08.528Z",
+      "updatedAt": "2026-12-02T08:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3008",
+      "orderId": "ORD1008",
+      "warehouseId": "WH-EAST",
+      "carrier": "UPS Supply Chain",
+      "trackingNumber": "OP-TRK-880017",
+      "status": "delivered",
+      "estimatedDelivery": "2026-12-05T07:20:08.528Z",
+      "actualDelivery": "2026-12-05T09:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": true,
+      "lastNotificationSummary": "Delivery confirmation sent",
+      "createdAt": "2026-12-02T15:20:08.528Z",
+      "updatedAt": "2026-12-02T16:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3009",
+      "orderId": "ORD1009",
+      "warehouseId": "WH-CENTRAL",
+      "carrier": "FedEx Priority Freight",
+      "trackingNumber": "OP-TRK-880018",
+      "status": "delivered",
+      "estimatedDelivery": "2026-12-05T07:20:08.528Z",
+      "actualDelivery": "2026-12-05T09:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": true,
+      "lastNotificationSummary": "Delivery confirmation sent",
+      "createdAt": "2026-12-02T23:20:08.528Z",
+      "updatedAt": "2026-12-03T00:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3010",
+      "orderId": "ORD1010",
+      "warehouseId": "WH-EAST",
+      "carrier": "UPS Supply Chain",
+      "trackingNumber": "OP-TRK-880019",
+      "status": "delivered",
+      "estimatedDelivery": "2026-12-05T07:20:08.528Z",
+      "actualDelivery": "2026-12-05T09:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": true,
+      "lastNotificationSummary": "Delivery confirmation sent",
+      "createdAt": "2026-12-03T07:20:08.528Z",
+      "updatedAt": "2026-12-03T08:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3011",
+      "orderId": "ORD1011",
+      "warehouseId": "WH-EAST",
+      "carrier": "FedEx Priority Freight",
+      "trackingNumber": "OP-TRK-880020",
+      "status": "delivered",
+      "estimatedDelivery": "2026-12-05T07:20:08.528Z",
+      "actualDelivery": "2026-12-05T09:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": true,
+      "lastNotificationSummary": "Delivery confirmation sent",
+      "createdAt": "2026-12-03T13:20:08.528Z",
+      "updatedAt": "2026-12-03T14:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3012",
+      "orderId": "ORD1012",
+      "warehouseId": "WH-WEST",
+      "carrier": "UPS Supply Chain",
+      "trackingNumber": "OP-TRK-880021",
+      "status": "delivered",
+      "estimatedDelivery": "2026-12-05T07:20:08.528Z",
+      "actualDelivery": "2026-12-05T09:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": true,
+      "lastNotificationSummary": "Delivery confirmation sent",
+      "createdAt": "2026-12-03T19:20:08.528Z",
+      "updatedAt": "2026-12-03T20:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3013",
+      "orderId": "ORD1013",
+      "warehouseId": "WH-EAST",
+      "carrier": "FedEx Priority Freight",
+      "trackingNumber": "OP-TRK-880022",
+      "status": "in_transit",
+      "estimatedDelivery": "2026-12-06T19:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": false,
+      "createdAt": "2026-12-04T17:20:08.528Z",
+      "updatedAt": "2026-12-04T18:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3014",
+      "orderId": "ORD1016",
+      "warehouseId": "WH-CENTRAL",
+      "carrier": "UPS Supply Chain",
+      "trackingNumber": "OP-TRK-880023",
+      "status": "in_transit",
+      "estimatedDelivery": "2026-12-06T19:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": false,
+      "createdAt": "2026-12-04T21:20:08.528Z",
+      "updatedAt": "2026-12-04T22:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3015",
+      "orderId": "ORD1019",
+      "warehouseId": "WH-WEST",
+      "carrier": "FedEx Priority Freight",
+      "trackingNumber": "OP-TRK-880024",
+      "status": "failed_delivery",
+      "estimatedDelivery": "2026-12-06T19:20:08.528Z",
+      "delayHours": 0,
+      "failureReason": "Recipient facility closed; loading dock inaccessible",
+      "customerNotified": true,
+      "lastNotificationSummary": "Simulated SMS/Email sent to IT team at Solstice Media Collective regarding dock access",
+      "createdAt": "2026-12-03T15:20:08.528Z",
+      "updatedAt": "2026-12-03T16:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3016",
+      "orderId": "ORD1023",
+      "warehouseId": "WH-WEST",
+      "carrier": "UPS Supply Chain",
+      "trackingNumber": "OP-TRK-880025",
+      "status": "in_transit",
+      "estimatedDelivery": "2026-12-06T19:20:08.528Z",
+      "delayHours": 0,
+      "customerNotified": false,
+      "createdAt": "2026-12-05T00:20:08.528Z",
+      "updatedAt": "2026-12-05T01:20:08.528Z"
+    },
+    {
+      "shipmentId": "SHP-3017",
+      "orderId": "ORD1027",
+      "warehouseId": "WH-CENTRAL",
+      "carrier": "FedEx Priority Freight",
+      "trackingNumber": "OP-TRK-880026",
+      "status": "delayed",
+      "estimatedDelivery": "2026-12-05T01:20:08.528Z",
+      "delayHours": 18,
+      "customerNotified": false,
+      "createdAt": "2026-12-03T03:20:08.528Z",
+      "updatedAt": "2026-12-03T04:20:08.528Z"
+    }
+  ],
+  "exceptions": [
+    {
+      "exceptionId": "EXC-5001",
+      "scenarioCode": "A",
+      "orderId": "ORD1025",
+      "category": "payment_order_mismatch",
+      "severity": "high",
+      "title": "Payment Verified on Gateway but Order Pending",
+      "description": "Order ORD1025 remains in pending state despite succeeded demo payment PAY-2025 ($1,656).",
+      "evidence": {
+        "paymentId": "PAY-2025",
+        "paymentStatus": "succeeded",
+        "orderStatus": "pending",
+        "amount": 1656
+      },
+      "recommendedResolution": "Sync payment verification to ORD1025, validate order, and trigger stock allocation.",
+      "requiresHumanApproval": false,
+      "status": "open",
+      "retryCount": 0,
+      "maxRetries": 3,
+      "idempotencyKey": "EXC-KEY-ORD1025-A",
+      "detectedAt": "2026-12-05T08:20:08.528Z"
+    },
+    {
+      "exceptionId": "EXC-5002",
+      "scenarioCode": "B",
+      "orderId": "ORD1026",
+      "productId": "PRD-02",
+      "category": "insufficient_inventory",
+      "severity": "high",
+      "title": "Primary Warehouse Stockout for SKU-DOCK-TB4",
+      "description": "ORD1026 requires 5 units of ThunderDock Pro TB4 Workstation Hub; WH-EAST has 0 available.",
+      "evidence": {
+        "sku": "SKU-DOCK-TB4",
+        "requestedQty": 5,
+        "primaryWarehouse": "WH-EAST",
+        "primaryAvailable": 0,
+        "alternateWarehouse": "WH-WEST",
+        "alternateAvailable": 42
+      },
+      "recommendedResolution": "Reassign fulfilment warehouse to WH-WEST (42 available) via Approval Centre or split shipment.",
+      "requiresHumanApproval": true,
+      "approvalId": "APR-7002",
+      "status": "awaiting_approval",
+      "retryCount": 1,
+      "maxRetries": 3,
+      "idempotencyKey": "EXC-KEY-ORD1026-B",
+      "detectedAt": "2026-12-05T10:50:08.528Z"
+    },
+    {
+      "exceptionId": "EXC-5003",
+      "scenarioCode": "C",
+      "orderId": "ORD1028",
+      "category": "duplicate_order",
+      "severity": "medium",
+      "title": "Duplicate Order Submission Blocked",
+      "description": "ORD1028 matches ORD1024 (Cascade Engineering Co., 6x SKU-KB-MECH75) submitted within duplicate window.",
+      "evidence": {
+        "duplicateOf": "ORD1024",
+        "customerId": "CUST-112",
+        "totalAmount": 1074,
+        "timeDeltaMinutes": 12
+      },
+      "recommendedResolution": "Hold ORD1028 from inventory allocation and request admin cancellation approval.",
+      "requiresHumanApproval": true,
+      "approvalId": "APR-7003",
+      "status": "awaiting_approval",
+      "retryCount": 0,
+      "maxRetries": 3,
+      "idempotencyKey": "EXC-KEY-ORD1028-C",
+      "detectedAt": "2026-12-05T09:50:08.528Z"
+    },
+    {
+      "exceptionId": "EXC-5004",
+      "scenarioCode": "D",
+      "orderId": "ORD1020",
+      "category": "payment_failure",
+      "severity": "medium",
+      "title": "Demo Payment Authorization Failed",
+      "description": "Payment PAY-2020 for ORD1020 failed due to simulated corporate card limit.",
+      "evidence": {
+        "paymentId": "PAY-2020",
+        "gatewayRef": "DEMO-GW-10020",
+        "reason": "Insufficient credit limit (code 51)"
+      },
+      "recommendedResolution": "Notify customer to update payment method; keep stock unallocated.",
+      "requiresHumanApproval": false,
+      "status": "open",
+      "retryCount": 1,
+      "maxRetries": 3,
+      "idempotencyKey": "EXC-KEY-ORD1020-D",
+      "detectedAt": "2026-12-05T02:20:08.528Z"
+    },
+    {
+      "exceptionId": "EXC-5005",
+      "scenarioCode": "E",
+      "orderId": "ORD1027",
+      "category": "delayed_shipment",
+      "severity": "high",
+      "title": "Shipment SHP-3019 Delayed Beyond SLA (+18h)",
+      "description": "Shipment for ORD1027 exceeded estimated delivery window by 18 hours without customer notice.",
+      "evidence": {
+        "shipmentId": "SHP-3019",
+        "carrier": "FedEx Priority Freight",
+        "delayHours": 18,
+        "customerNotified": false
+      },
+      "recommendedResolution": "Dispatch simulated proactive delay notice to customer and flag carrier SLA breach.",
+      "requiresHumanApproval": false,
+      "status": "open",
+      "retryCount": 0,
+      "maxRetries": 3,
+      "idempotencyKey": "EXC-KEY-ORD1027-E",
+      "detectedAt": "2026-12-05T13:20:08.528Z"
+    },
+    {
+      "exceptionId": "EXC-5006",
+      "scenarioCode": "F",
+      "orderId": "ORD1019",
+      "category": "failed_delivery",
+      "severity": "critical",
+      "title": "Failed Delivery After 2 Carrier Attempts",
+      "description": "Shipment SHP-3015 for ORD1019 failed delivery at Los Angeles loading dock.",
+      "evidence": {
+        "shipmentId": "SHP-3015",
+        "carrier": "UPS Supply Chain",
+        "failureReason": "Loading dock inaccessible"
+      },
+      "recommendedResolution": "Coordinate redelivery window or escalate compensation/refund if cancelled.",
+      "requiresHumanApproval": true,
+      "status": "escalated",
+      "retryCount": 2,
+      "maxRetries": 3,
+      "idempotencyKey": "EXC-KEY-ORD1019-F",
+      "detectedAt": "2026-12-05T05:20:08.528Z"
+    },
+    {
+      "exceptionId": "EXC-5007",
+      "scenarioCode": "G",
+      "productId": "PRD-09",
+      "category": "low_stock_threshold",
+      "severity": "medium",
+      "title": "Network-Wide Low Stock: CoreRack 8-Bay NAS",
+      "description": "SKU-NAS-8BAY available inventory dropped below reorder threshold (6) across all 3 warehouses.",
+      "evidence": {
+        "sku": "SKU-NAS-8BAY",
+        "totalAvailable": 7,
+        "thresholdPerHub": 6,
+        "warehousesBelow": [
+          "WH-EAST",
+          "WH-CENTRAL",
+          "WH-WEST"
+        ]
+      },
+      "recommendedResolution": "Issue purchase reorder recommendation for 15 units per distribution hub.",
+      "autoActionTaken": "Generated procurement reorder alert for SKU-NAS-8BAY",
+      "requiresHumanApproval": false,
+      "status": "auto_resolved",
+      "retryCount": 0,
+      "maxRetries": 3,
+      "idempotencyKey": "EXC-KEY-PRD-09-G",
+      "detectedAt": "2026-12-05T14:20:08.528Z",
+      "resolvedAt": "2026-12-05T14:32:08.528Z"
+    },
+    {
+      "exceptionId": "EXC-5008",
+      "scenarioCode": "H",
+      "orderId": "ORD1014",
+      "category": "stuck_order",
+      "severity": "medium",
+      "title": "Order Stuck in Processing > 24 Hours",
+      "description": "ORD1014 has remained in processing status for 32 hours at RNO-03.",
+      "evidence": {
+        "currentStatus": "processing",
+        "hoursInStatus": 32,
+        "thresholdHours": 24,
+        "warehouseId": "WH-WEST"
+      },
+      "recommendedResolution": "Reprioritize picking batch at WH-WEST and advance to packed once verified.",
+      "requiresHumanApproval": false,
+      "status": "open",
+      "retryCount": 0,
+      "maxRetries": 3,
+      "idempotencyKey": "EXC-KEY-ORD1014-H",
+      "detectedAt": "2026-12-05T16:20:08.528Z"
+    },
+    {
+      "exceptionId": "EXC-5009",
+      "scenarioCode": "A",
+      "orderId": "ORD1021",
+      "category": "payment_order_mismatch",
+      "severity": "low",
+      "title": "Delayed Payment Webhook Reconciled",
+      "description": "ORD1021 payment state synchronized automatically with PAY-2021.",
+      "evidence": {
+        "paymentId": "PAY-2021",
+        "orderId": "ORD1021"
+      },
+      "recommendedResolution": "Sync order paymentStatus to verified.",
+      "autoActionTaken": "Synchronized paymentStatus=verified and progressed order to packed",
+      "requiresHumanApproval": false,
+      "status": "auto_resolved",
+      "retryCount": 0,
+      "maxRetries": 3,
+      "idempotencyKey": "EXC-KEY-ORD1021-A",
+      "detectedAt": "2026-12-05T00:20:08.528Z",
+      "resolvedAt": "2026-12-05T00:26:08.528Z"
+    }
+  ],
+  "approvals": [
+    {
+      "approvalId": "APR-7001",
+      "orderId": "ORD1022",
+      "proposedAction": "issue_refund",
+      "actionLabel": "Issue Duplicate Charge Refund ($1,080)",
+      "actionParams": {
+        "orderId": "ORD1022",
+        "paymentId": "PAY-2099",
+        "refundAmount": 1080,
+        "reason": "Duplicate gateway capture verified"
+      },
+      "aiRecommendation": "Approve $1,080 demo refund for duplicate capture PAY-2099 while retaining primary payment PAY-2022.",
+      "evidence": [
+        "PAY-2022 ($1,080) and duplicate PAY-2099 ($1,080) captured $2,160 total within 12 minutes",
+        "Order ORD1022 totalAmount is $1,080",
+        "Customer Beacon Legal Associates requested refund confirmation"
+      ],
+      "riskLevel": "high",
+      "requestedBy": "OrderPilot AI Agent",
+      "requestedAt": "2026-12-05T04:20:08.528Z",
+      "status": "pending"
+    },
+    {
+      "approvalId": "APR-7002",
+      "orderId": "ORD1026",
+      "exceptionId": "EXC-5002",
+      "proposedAction": "reassign_inventory",
+      "actionLabel": "Reassign Warehouse WH-EAST -> WH-WEST (5x SKU-DOCK-TB4)",
+      "actionParams": {
+        "orderId": "ORD1026",
+        "productId": "PRD-02",
+        "fromWarehouseId": "WH-EAST",
+        "toWarehouseId": "WH-WEST",
+        "quantity": 5
+      },
+      "aiRecommendation": "Approve cross-country inventory reassignment to WH-WEST (42 available units) to avoid 5-day restock delay.",
+      "evidence": [
+        "WH-EAST available quantity for PRD-02 is 0 (2 total, 2 reserved)",
+        "WH-WEST has 42 available units ready for immediate dispatch",
+        "Shipping differential estimated at +1 business day"
+      ],
+      "riskLevel": "medium",
+      "requestedBy": "OrderPilot AI Agent",
+      "requestedAt": "2026-12-05T11:20:08.528Z",
+      "status": "pending"
+    },
+    {
+      "approvalId": "APR-7003",
+      "orderId": "ORD1028",
+      "exceptionId": "EXC-5003",
+      "proposedAction": "cancel_order",
+      "actionLabel": "Cancel Duplicate Order ORD1028 (Duplicate of ORD1024)",
+      "actionParams": {
+        "orderId": "ORD1028",
+        "duplicateOfOrderId": "ORD1024",
+        "releaseInventory": false
+      },
+      "aiRecommendation": "Cancel ORD1028 as verified duplicate of ORD1024; prevent double shipment and void duplicate payment hold.",
+      "evidence": [
+        "Identical customer CUST-112, identical 6x SKU-KB-MECH75 ($1,074)",
+        "Submitted 12 minutes after ORD1024",
+        "No stock was reserved for ORD1028"
+      ],
+      "riskLevel": "medium",
+      "requestedBy": "OrderPilot Exception Engine",
+      "requestedAt": "2026-12-05T10:20:08.528Z",
+      "status": "pending"
+    },
+    {
+      "approvalId": "APR-7004",
+      "orderId": "ORD1012",
+      "proposedAction": "customer_compensation",
+      "actionLabel": "Issue $45 Shipping Delay Credit",
+      "actionParams": {
+        "orderId": "ORD1012",
+        "creditAmount": 45,
+        "reason": "SLA breach compensation"
+      },
+      "aiRecommendation": "Approved credit for enterprise customer Cascade Engineering Co.",
+      "evidence": [
+        "Carrier arrived 14 hours after guaranteed morning window"
+      ],
+      "riskLevel": "low",
+      "requestedBy": "OrderPilot AI Agent",
+      "requestedAt": "2026-12-03T23:20:08.528Z",
+      "status": "executed",
+      "decidedBy": "Elena Vance (Admin)",
+      "decidedAt": "2026-12-04T01:20:08.528Z",
+      "comments": "Approved per enterprise SLA policy.",
+      "executionResult": "Demo credit memo $45 recorded and order audit updated."
+    }
+  ],
+  "workflows": [
+    {
+      "workflowId": "WF-01",
+      "name": "New Order Processing",
+      "trigger": "order.created",
+      "description": "Validates order payload, verifies payment, reserves stock, and assigns fulfilment warehouse.",
+      "enabled": true,
+      "steps": [
+        {
+          "stepId": "step-1",
+          "name": "Order Schema & Duplicate Check",
+          "service": "orderService"
+        },
+        {
+          "stepId": "step-2",
+          "name": "Payment Verification",
+          "service": "paymentService"
+        },
+        {
+          "stepId": "step-3",
+          "name": "Atomic Inventory Allocation",
+          "service": "inventoryService"
+        },
+        {
+          "stepId": "step-4",
+          "name": "Warehouse Assignment",
+          "service": "fulfilmentService"
+        }
+      ]
+    },
+    {
+      "workflowId": "WF-02",
+      "name": "Payment Verification",
+      "trigger": "payment.received",
+      "description": "Verifies demo transaction integrity, detects amount mismatches, and advances order status.",
+      "enabled": true,
+      "steps": [
+        {
+          "stepId": "step-1",
+          "name": "Gateway Transaction Lookup",
+          "service": "paymentService"
+        },
+        {
+          "stepId": "step-2",
+          "name": "Order Total Reconciliation",
+          "service": "paymentService"
+        },
+        {
+          "stepId": "step-3",
+          "name": "Duplicate Charge Guard",
+          "service": "paymentService"
+        },
+        {
+          "stepId": "step-4",
+          "name": "Update Order Payment State",
+          "service": "orderService"
+        }
+      ]
+    },
+    {
+      "workflowId": "WF-03",
+      "name": "Inventory Allocation",
+      "trigger": "order.validated",
+      "description": "Performs atomic stock reservation with multi-warehouse failover evaluation.",
+      "enabled": true,
+      "steps": [
+        {
+          "stepId": "step-1",
+          "name": "Check Primary Warehouse Stock",
+          "service": "inventoryService"
+        },
+        {
+          "stepId": "step-2",
+          "name": "Evaluate Alternate Warehouses",
+          "service": "inventoryService"
+        },
+        {
+          "stepId": "step-3",
+          "name": "Atomic Stock Lock",
+          "service": "inventoryService"
+        },
+        {
+          "stepId": "step-4",
+          "name": "Check Reorder Thresholds",
+          "service": "inventoryService"
+        }
+      ]
+    },
+    {
+      "workflowId": "WF-04",
+      "name": "Delayed Shipment Monitoring",
+      "trigger": "scheduler.shipment_sla_check",
+      "description": "Detects shipments past ETA or carrier SLA cutoff and triggers customer notification.",
+      "enabled": true,
+      "steps": [
+        {
+          "stepId": "step-1",
+          "name": "Scan Active Shipments",
+          "service": "fulfilmentService"
+        },
+        {
+          "stepId": "step-2",
+          "name": "Compute Carrier Delay Delta",
+          "service": "fulfilmentService"
+        },
+        {
+          "stepId": "step-3",
+          "name": "Create Delayed Shipment Exception",
+          "service": "exceptionEngine"
+        },
+        {
+          "stepId": "step-4",
+          "name": "Dispatch Customer Delay Notice",
+          "service": "fulfilmentService"
+        }
+      ]
+    },
+    {
+      "workflowId": "WF-05",
+      "name": "Payment Mismatch Resolution",
+      "trigger": "exception.payment_mismatch",
+      "description": "Investigates discrepancies between payment records and order state, routing refunds to approval.",
+      "enabled": true,
+      "steps": [
+        {
+          "stepId": "step-1",
+          "name": "Gather Payment & Order Evidence",
+          "service": "paymentService"
+        },
+        {
+          "stepId": "step-2",
+          "name": "Validate Risk Policy",
+          "service": "exceptionEngine"
+        },
+        {
+          "stepId": "step-3",
+          "name": "Route Safe Fix or Human Approval",
+          "service": "approvalService"
+        }
+      ]
+    },
+    {
+      "workflowId": "WF-06",
+      "name": "Failed Delivery Handling",
+      "trigger": "shipment.delivery_failed",
+      "description": "Handles failed carrier delivery attempts, notifies customer, and escalates reshipment or refund.",
+      "enabled": true,
+      "steps": [
+        {
+          "stepId": "step-1",
+          "name": "Parse Carrier Failure Reason",
+          "service": "fulfilmentService"
+        },
+        {
+          "stepId": "step-2",
+          "name": "Notify Customer (Simulated)",
+          "service": "fulfilmentService"
+        },
+        {
+          "stepId": "step-3",
+          "name": "Create Recovery Ticket & Escalation",
+          "service": "approvalService"
+        }
+      ]
+    }
+  ],
+  "workflowExecutions": [
+    {
+      "executionId": "WFX-8001",
+      "workflowId": "WF-01",
+      "workflowName": "New Order Processing",
+      "trigger": "order.created (ORD1023)",
+      "orderId": "ORD1023",
+      "status": "succeeded",
+      "retryCount": 0,
+      "maxRetries": 3,
+      "idempotencyKey": "WFX-ORD1023-01",
+      "finalOutcome": "Order validated, payment verified, stock reserved at WH-WEST, dispatched via UPS.",
+      "steps": [
+        {
+          "stepId": "step-1",
+          "name": "Order Schema & Duplicate Check",
+          "status": "completed",
+          "startedAt": "2026-12-05T00:20:08.528Z",
+          "completedAt": "2026-12-05T00:20:08.528Z",
+          "message": "No duplicate detected"
+        },
+        {
+          "stepId": "step-2",
+          "name": "Payment Verification",
+          "status": "completed",
+          "startedAt": "2026-12-05T00:20:08.528Z",
+          "completedAt": "2026-12-05T00:20:08.528Z",
+          "message": "PAY-2023 verified ($1,185)"
+        },
+        {
+          "stepId": "step-3",
+          "name": "Atomic Inventory Allocation",
+          "status": "completed",
+          "startedAt": "2026-12-05T00:20:08.528Z",
+          "completedAt": "2026-12-05T00:20:08.528Z",
+          "message": "Reserved 3 units at WH-WEST"
+        },
+        {
+          "stepId": "step-4",
+          "name": "Warehouse Assignment",
+          "status": "completed",
+          "startedAt": "2026-12-05T00:20:08.528Z",
+          "completedAt": "2026-12-05T00:26:08.528Z",
+          "message": "Assigned WH-WEST"
+        }
+      ],
+      "startedAt": "2026-12-05T00:20:08.528Z",
+      "lastExecutedAt": "2026-12-05T00:26:08.528Z",
+      "completedAt": "2026-12-05T00:26:08.528Z"
+    },
+    {
+      "executionId": "WFX-8002",
+      "workflowId": "WF-02",
+      "workflowName": "Payment Verification",
+      "trigger": "payment.received (ORD1021)",
+      "orderId": "ORD1021",
+      "status": "recovered",
+      "retryCount": 1,
+      "maxRetries": 3,
+      "idempotencyKey": "WFX-ORD1021-02",
+      "finalOutcome": "Recovered on retry #1 after transient gateway timeout; PAY-2021 verified.",
+      "steps": [
+        {
+          "stepId": "step-1",
+          "name": "Gateway Transaction Lookup",
+          "status": "completed",
+          "startedAt": "2026-12-04T23:20:08.528Z",
+          "completedAt": "2026-12-04T23:26:08.528Z",
+          "message": "Retry #1 succeeded"
+        },
+        {
+          "stepId": "step-2",
+          "name": "Order Total Reconciliation",
+          "status": "completed",
+          "startedAt": "2026-12-04T23:26:08.528Z",
+          "completedAt": "2026-12-04T23:26:08.528Z",
+          "message": "Matched $550"
+        },
+        {
+          "stepId": "step-3",
+          "name": "Duplicate Charge Guard",
+          "status": "completed",
+          "startedAt": "2026-12-04T23:26:08.528Z",
+          "completedAt": "2026-12-04T23:26:08.528Z",
+          "message": "Unique transaction"
+        },
+        {
+          "stepId": "step-4",
+          "name": "Update Order Payment State",
+          "status": "completed",
+          "startedAt": "2026-12-04T23:26:08.528Z",
+          "completedAt": "2026-12-04T23:32:08.528Z",
+          "message": "Marked verified"
+        }
+      ],
+      "startedAt": "2026-12-04T23:20:08.528Z",
+      "lastExecutedAt": "2026-12-04T23:32:08.528Z",
+      "completedAt": "2026-12-04T23:32:08.528Z"
+    },
+    {
+      "executionId": "WFX-8003",
+      "workflowId": "WF-03",
+      "workflowName": "Inventory Allocation",
+      "trigger": "order.validated (ORD1026)",
+      "orderId": "ORD1026",
+      "status": "failed",
+      "retryCount": 3,
+      "maxRetries": 3,
+      "idempotencyKey": "WFX-ORD1026-03",
+      "failureReason": "Primary hub WH-EAST has 0 available units for PRD-02 after 3 bounded allocation attempts; escalated to Approval Centre.",
+      "finalOutcome": "Escalated to APR-7002 for cross-warehouse reassignment to WH-WEST.",
+      "steps": [
+        {
+          "stepId": "step-1",
+          "name": "Check Primary Warehouse Stock",
+          "status": "failed",
+          "startedAt": "2026-12-05T10:32:08.528Z",
+          "completedAt": "2026-12-05T10:38:08.528Z",
+          "message": "WH-EAST available=0, needed=5"
+        },
+        {
+          "stepId": "step-2",
+          "name": "Evaluate Alternate Warehouses",
+          "status": "completed",
+          "startedAt": "2026-12-05T10:38:08.528Z",
+          "completedAt": "2026-12-05T10:44:08.528Z",
+          "message": "Found 42 available at WH-WEST"
+        },
+        {
+          "stepId": "step-3",
+          "name": "Atomic Stock Lock",
+          "status": "skipped",
+          "message": "Awaiting human approval APR-7002"
+        },
+        {
+          "stepId": "step-4",
+          "name": "Check Reorder Thresholds",
+          "status": "completed",
+          "startedAt": "2026-12-05T10:44:08.528Z",
+          "completedAt": "2026-12-05T10:50:08.528Z",
+          "message": "Low-stock alert raised for WH-EAST"
+        }
+      ],
+      "startedAt": "2026-12-05T10:32:08.528Z",
+      "lastExecutedAt": "2026-12-05T10:50:08.528Z"
+    },
+    {
+      "executionId": "WFX-8004",
+      "workflowId": "WF-05",
+      "workflowName": "Payment Mismatch Resolution",
+      "trigger": "exception.payment_mismatch (ORD1022)",
+      "orderId": "ORD1022",
+      "status": "awaiting_approval",
+      "retryCount": 0,
+      "maxRetries": 3,
+      "idempotencyKey": "WFX-ORD1022-05",
+      "finalOutcome": "Refund request APR-7001 ($1,080) queued for Admin sign-off.",
+      "steps": [
+        {
+          "stepId": "step-1",
+          "name": "Gather Payment & Order Evidence",
+          "status": "completed",
+          "startedAt": "2026-12-05T04:08:08.528Z",
+          "completedAt": "2026-12-05T04:14:08.528Z",
+          "message": "Detected duplicate charge PAY-2099"
+        },
+        {
+          "stepId": "step-2",
+          "name": "Validate Risk Policy",
+          "status": "completed",
+          "startedAt": "2026-12-05T04:14:08.528Z",
+          "completedAt": "2026-12-05T04:14:08.528Z",
+          "message": "Refund exceeds autonomous limit; requires admin"
+        },
+        {
+          "stepId": "step-3",
+          "name": "Route Safe Fix or Human Approval",
+          "status": "completed",
+          "startedAt": "2026-12-05T04:14:08.528Z",
+          "completedAt": "2026-12-05T04:20:08.528Z",
+          "message": "Created APR-7001"
+        }
+      ],
+      "startedAt": "2026-12-05T04:08:08.528Z",
+      "lastExecutedAt": "2026-12-05T04:20:08.528Z"
+    },
+    {
+      "executionId": "WFX-8005",
+      "workflowId": "WF-06",
+      "workflowName": "Failed Delivery Handling",
+      "trigger": "shipment.delivery_failed (ORD1019)",
+      "orderId": "ORD1019",
+      "status": "escalated",
+      "retryCount": 2,
+      "maxRetries": 3,
+      "idempotencyKey": "WFX-ORD1019-06",
+      "failureReason": "Carrier redelivery window unavailable via automated API; escalated to Operations Lead.",
+      "finalOutcome": "Customer notified; escalated to critical exception EXC-5006.",
+      "steps": [
+        {
+          "stepId": "step-1",
+          "name": "Parse Carrier Failure Reason",
+          "status": "completed",
+          "startedAt": "2026-12-05T05:20:08.528Z",
+          "completedAt": "2026-12-05T05:20:08.528Z",
+          "message": "Dock inaccessible"
+        },
+        {
+          "stepId": "step-2",
+          "name": "Notify Customer (Simulated)",
+          "status": "completed",
+          "startedAt": "2026-12-05T05:20:08.528Z",
+          "completedAt": "2026-12-05T05:26:08.528Z",
+          "message": "Notification sent to Solstice Media"
+        },
+        {
+          "stepId": "step-3",
+          "name": "Create Recovery Ticket & Escalation",
+          "status": "completed",
+          "startedAt": "2026-12-05T05:26:08.528Z",
+          "completedAt": "2026-12-05T05:32:08.528Z",
+          "message": "Escalated EXC-5006"
+        }
+      ],
+      "startedAt": "2026-12-05T05:20:08.528Z",
+      "lastExecutedAt": "2026-12-05T05:32:08.528Z"
+    }
+  ],
+  "agentSessions": [
+    {
+      "sessionId": "SES-901",
+      "instruction": "Investigate payment mismatch on ORD1022 and create a refund approval request if verified.",
+      "actor": "Elena Vance",
+      "model": "gemini-4-hydrogen",
+      "status": "awaiting_approval",
+      "toolsDiscoveredCount": 13,
+      "toolsExecutedCount": 3,
+      "createdApprovalIds": [
+        "APR-7001"
+      ],
+      "totalDurationMs": 1240,
+      "createdAt": "2026-12-05T04:20:08.528Z",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "phase": "tool_discovery",
+          "summary": "Discovered 13 MCP tools from hosted OrderPilot MCP server"
+        },
+        {
+          "stepNumber": 2,
+          "phase": "tool_execution",
+          "summary": "Executed get_order_details for ORD1022",
+          "toolName": "get_order_details",
+          "toolInput": {
+            "orderId": "ORD1022"
+          },
+          "toolStatus": "succeeded",
+          "durationMs": 18
+        },
+        {
+          "stepNumber": 3,
+          "phase": "tool_execution",
+          "summary": "Executed verify_payment for ORD1022",
+          "toolName": "verify_payment",
+          "toolInput": {
+            "orderId": "ORD1022"
+          },
+          "toolStatus": "succeeded",
+          "durationMs": 22
+        },
+        {
+          "stepNumber": 4,
+          "phase": "approval_gate",
+          "summary": "Submitted refund approval request APR-7001 ($1,080) — blocked direct refund execution pending Admin approval",
+          "toolName": "request_action_approval",
+          "toolInput": {
+            "orderId": "ORD1022",
+            "proposedAction": "issue_refund",
+            "refundAmount": 1080
+          },
+          "toolStatus": "succeeded",
+          "durationMs": 15
+        }
+      ],
+      "finalResponse": "Investigation of ORD1022 confirmed duplicate demo gateway capture PAY-2099 ($1,080) alongside PAY-2022. Because refunds require human sign-off, approval request APR-7001 has been queued in the Approval Centre."
+    }
+  ],
+  "toolExecutions": [
+    {
+      "toolExecutionId": "TOOL-9001",
+      "sessionId": "SES-901",
+      "toolName": "get_order_details",
+      "source": "mcp_client",
+      "inputParams": {
+        "orderId": "ORD1022"
+      },
+      "status": "succeeded",
+      "resultSummary": "Retrieved ORD1022 ($1,080, status=exception, paymentStatus=mismatched)",
+      "durationMs": 18,
+      "timestamp": "2026-12-05T04:14:08.528Z"
+    },
+    {
+      "toolExecutionId": "TOOL-9002",
+      "sessionId": "SES-901",
+      "toolName": "verify_payment",
+      "source": "mcp_client",
+      "inputParams": {
+        "orderId": "ORD1022"
+      },
+      "status": "succeeded",
+      "resultSummary": "Detected 2 succeeded demo payments (PAY-2022, PAY-2099) totaling $3,240 vs $1,080 order",
+      "durationMs": 22,
+      "timestamp": "2026-12-05T04:14:08.528Z"
+    },
+    {
+      "toolExecutionId": "TOOL-9003",
+      "sessionId": "SES-901",
+      "toolName": "request_action_approval",
+      "source": "mcp_client",
+      "inputParams": {
+        "orderId": "ORD1022",
+        "proposedAction": "issue_refund",
+        "refundAmount": 1080
+      },
+      "status": "succeeded",
+      "resultSummary": "Created approval request APR-7001 pending Admin review",
+      "durationMs": 15,
+      "timestamp": "2026-12-05T04:20:08.528Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "auditId": "AUD-1001",
+      "timestamp": "2026-12-04T01:20:08.528Z",
+      "actor": "Elena Vance",
+      "actorRole": "admin",
+      "action": "approval.executed",
+      "entityType": "approval",
+      "entityId": "APR-7004",
+      "summary": "Approved and executed $45 shipping delay credit for ORD1012",
+      "idempotencyKey": "AUD-APR-7004"
+    },
+    {
+      "auditId": "AUD-1002",
+      "timestamp": "2026-12-05T00:26:08.528Z",
+      "actor": "OrderPilot Exception Engine",
+      "actorRole": "system_engine",
+      "action": "exception.auto_resolved",
+      "entityType": "order",
+      "entityId": "ORD1021",
+      "summary": "Automatically reconciled payment PAY-2021 and progressed ORD1021 to packed",
+      "idempotencyKey": "EXC-KEY-ORD1021-A"
+    },
+    {
+      "auditId": "AUD-1003",
+      "timestamp": "2026-12-05T04:20:08.528Z",
+      "actor": "OrderPilot AI Agent",
+      "actorRole": "autonomous_agent",
+      "action": "approval.requested",
+      "entityType": "approval",
+      "entityId": "APR-7001",
+      "summary": "Created refund approval request APR-7001 ($1,080) for ORD1022 after MCP payment verification"
+    },
+    {
+      "auditId": "AUD-1004",
+      "timestamp": "2026-12-05T09:50:08.528Z",
+      "actor": "OrderPilot Duplicate Guard",
+      "actorRole": "system_engine",
+      "action": "order.duplicate_blocked",
+      "entityType": "order",
+      "entityId": "ORD1028",
+      "summary": "Blocked duplicate order ORD1028 matching ORD1024 and queued cancellation approval APR-7003",
+      "idempotencyKey": "EXC-KEY-ORD1028-C"
+    },
+    {
+      "auditId": "AUD-1005",
+      "timestamp": "2026-12-05T10:50:08.528Z",
+      "actor": "OrderPilot Workflow Engine",
+      "actorRole": "system_engine",
+      "action": "workflow.escalated",
+      "entityType": "workflow",
+      "entityId": "WFX-8003",
+      "summary": "Inventory allocation failed at WH-EAST for ORD1026; escalated reassignment to WH-WEST (APR-7002)",
+      "idempotencyKey": "WFX-ORD1026-03"
+    },
+    {
+      "auditId": "AUD-1006",
+      "timestamp": "2026-12-05T14:32:08.528Z",
+      "actor": "OrderPilot Inventory Monitor",
+      "actorRole": "system_engine",
+      "action": "inventory.reorder_alert",
+      "entityType": "inventory",
+      "entityId": "PRD-09",
+      "summary": "Generated network-wide reorder recommendation for SKU-NAS-8BAY (7 available across 3 hubs)",
+      "idempotencyKey": "EXC-KEY-PRD-09-G"
+    }
+  ],
+  "notifications": [
+    {
+      "notificationId": "NTF-01",
+      "severity": "critical",
+      "title": "Failed Delivery Requires Intervention",
+      "message": "ORD1019 (Solstice Media Collective) failed delivery after 2 carrier attempts.",
+      "relatedOrderId": "ORD1019",
+      "read": false,
+      "createdAt": "2026-12-05T05:20:08.528Z"
+    },
+    {
+      "notificationId": "NTF-02",
+      "severity": "high",
+      "title": "Pending Refund Approval ($1,080)",
+      "message": "APR-7001 for ORD1022 awaits administrator verification in Approval Centre.",
+      "relatedOrderId": "ORD1022",
+      "read": false,
+      "createdAt": "2026-12-05T04:20:08.528Z"
+    },
+    {
+      "notificationId": "NTF-03",
+      "severity": "high",
+      "title": "Payment-Order Mismatch on ORD1025",
+      "message": "PAY-2025 succeeded ($1,656) while ORD1025 remains in pending state.",
+      "relatedOrderId": "ORD1025",
+      "read": false,
+      "createdAt": "2026-12-05T08:20:08.528Z"
+    },
+    {
+      "notificationId": "NTF-04",
+      "severity": "medium",
+      "title": "Shipment Delay Exceeded 18h SLA",
+      "message": "ORD1027 shipment SHP-3019 delayed in transit; customer notification pending.",
+      "relatedOrderId": "ORD1027",
+      "read": false,
+      "createdAt": "2026-12-05T13:20:08.528Z"
+    }
+  ],
+  "settings": [
+    {
+      "settingsId": "DEFAULT",
+      "stuckOrderThresholdHours": 24,
+      "manualProcessingBaselineMinutes": 14,
+      "maxWorkflowRetries": 3,
+      "autoResolveSafeExceptions": true,
+      "requireApprovalAboveAmount": 250,
+      "updatedAt": "2026-12-04T19:20:08.528Z",
+      "updatedBy": "Elena Vance"
+    }
+  ]
+}
