@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { UserProfile, UserRole } from '../shared/types';
-import { api, setSessionToken } from './services/api';
+import { api, setSessionToken, setUnauthorizedHandler } from './services/api';
 import { Sidebar, type NavViewId } from './components/layout/Sidebar';
 import { TopBar } from './components/layout/TopBar';
 import { OverviewView } from './components/views/OverviewView';
@@ -19,6 +19,7 @@ import { SettingsView } from './components/views/SettingsView';
 export default function App() {
   const [activeView, setActiveView] = useState<NavViewId>('overview');
   const [user, setUser] = useState<UserProfile | null>(null);
+  const [isDemoSession, setIsDemoSession] = useState(false);
   const [authReady, setAuthReady] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [passcodePromptRole, setPasscodePromptRole] = useState<UserRole | null>(null);
@@ -55,6 +56,7 @@ export default function App() {
       const res = await api.createSession(role, passcode);
       setSessionToken(res.token);
       setUser(res.user);
+      setIsDemoSession(Boolean(res.isDemoSession || res.user?.isDemoAccount));
       setPasscodePromptRole(null);
       setPasscodeInput('');
       setAuthReady(true);
@@ -97,6 +99,26 @@ export default function App() {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    setUnauthorizedHandler((msg) => {
+      setSessionToken(null);
+      setUser(null);
+      setIsDemoSession(false);
+      setPasscodePromptRole('admin');
+      setAuthError(msg || 'Session expired. Please sign in again.');
+    });
+    return () => setUnauthorizedHandler(null);
+  }, []);
+
+  const handleSignOut = () => {
+    setSessionToken(null);
+    setUser(null);
+    setIsDemoSession(false);
+    setPasscodeInput('');
+    setAuthError(null);
+    setPasscodePromptRole('admin');
+  };
 
   const handleSwitchRole = (targetRole: UserRole) => {
     if (user?.role === targetRole) return;
@@ -150,8 +172,10 @@ export default function App() {
         <TopBar
           activeView={activeView}
           user={user}
+          isDemoSession={isDemoSession}
           storageMode={storageMode}
           onSwitchRole={handleSwitchRole}
+          onSignOut={handleSignOut}
           onOpenMobileNav={() => setMobileNavOpen(true)}
           onNavigate={handleNavigate}
         />

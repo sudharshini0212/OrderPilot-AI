@@ -7,6 +7,7 @@ export interface UserProfile {
   role: UserRole;
   department: string;
   avatarUrl?: string;
+  isDemoAccount?: boolean;
   createdAt: string;
 }
 

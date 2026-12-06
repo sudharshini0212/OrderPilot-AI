@@ -213,12 +213,14 @@ User Request
 OrderPilot AI enforces defense-in-depth safeguards across API, agent, workflow, and persistence layers:
 
 - **Passcode Authentication & Session Signing (`server/services/authService.ts`)**:
-  - `GET /api/auth/config` exposes non-secret sign-in configuration (`adminPasscodeRequired`, `operatorPasscodeRequired`, role metadata) without ever revealing secrets.
-  - `POST /api/auth/session` verifies `ADMIN_PASSCODE` / `OPERATOR_PASSCODE` using `scryptSync` and constant-time `crypto.timingSafeEqual`.
+  - `GET /api/auth/config` exposes only `{ adminPasscodeRequired, operatorPasscodeRequired }` without revealing passcodes, hashes, or demo flags.
+  - `POST /api/auth/session` verifies `ADMIN_PASSCODE` / `OPERATOR_PASSCODE` (and optional `DEMO_ADMIN_PASSCODE` / `DEMO_OPERATOR_PASSCODE` when `DEMO_LOGIN_ENABLED` is not `false`) using `scryptSync` and constant-time `crypto.timingSafeEqual`, plus per-IP failed-attempt rate limiting.
+  - Primary logins bind to `USR-ADMIN-01` / `USR-OPS-01` (12-hour TTL), while demo logins bind strictly to `USR-DEMO-ADMIN-01` / `USR-DEMO-OPS-01` with a shorter 2-hour TTL (`isDemoSession: true` in signed tokens and `auditLogs` metadata).
   - Issues HMAC-SHA256 signed Bearer tokens stored strictly in client JavaScript memory (never persisted in `localStorage` or `sessionStorage`).
-- **Role-Based Access Control (RBAC)**:
+- **Role-Based Access Control (RBAC) & Demo Safeguards**:
   - `requireAuth` protects all operational `/api/*` endpoints.
   - `requireRole('admin')` enforces Administrator-only access on Approval Centre decisions, order cancellation/deletion (`DELETE /api/orders/:orderId`), product creation/updates, inventory restocking, settings updates, and database re-seeding.
+  - `requireNonDemoSession` blocks demo accounts from changing production credentials or accessing restricted system secrets.
 - **LLM Backend Policy Guardrails (`evaluateAgentToolPolicy`)**:
   - Rejects tools not present in live MCP discovery.
   - Caps execution at **8 reasoning iterations** and **16 MCP tool calls** per session.
@@ -248,7 +250,7 @@ If `MONGODB_URI` is unconfigured or the Atlas cluster cannot be reached, `server
 
 | Collection | Primary Key / Unique Indexes | Purpose |
 | :--- | :--- | :--- |
-| `users` | `userId` (unique), `role` | Admin (`USR-ADMIN-01`) and Operator (`USR-OPS-01`) operator profiles |
+| `users` | `userId` (unique), `role` | Primary (`USR-ADMIN-01`, `USR-OPS-01`) and hackathon demo (`USR-DEMO-ADMIN-01`, `USR-DEMO-OPS-01`) profiles |
 | `customers` | `customerId` (unique), `email` | B2B/VIP customer records and shipping addresses |
 | `products` | `productId` (unique), `sku` (unique) | Product catalog, unit prices, reorder thresholds, and weights |
 | `warehouses` | `warehouseId` (unique) | Regional fulfilment hubs (`WH-EAST`, `WH-CENTRAL`, `WH-WEST`) and carrier cutoffs |
@@ -328,6 +330,10 @@ On initial startup (or via `npx tsx server/scripts/seed.ts` / Settings Admin re-
      ```bash
      npm run lint
      ```
+   - Authentication & demo RBAC test suite:
+     ```bash
+     npm run test:auth
+     ```
    - Production bundle verification:
      ```bash
      npm run build
@@ -359,8 +365,11 @@ Defined in `.env.example` and loaded server-side via `server/config/env.ts` (nev
 | `APP_URL` | Recommended | `http://localhost:3000` | Public or local base URL of the running Express server. |
 | `MONGODB_URI` | Optional | — | MongoDB Atlas connection string (`mongodb+srv://...`). Omit to run with disk-backed fallback (`.data/orderpilot_store.json`). |
 | `MONGODB_DB_NAME` | Optional | `orderpilot_ai` | Target MongoDB database name (configured as `orderpilot` in the live Atlas deployment). |
-| `ADMIN_PASSCODE` | Recommended | `""` | Optional passcode required to sign in or elevate to the `admin` role. |
-| `OPERATOR_PASSCODE` | Optional | `""` | Optional passcode required to sign in as an `operator`. |
+| `ADMIN_PASSCODE` | Recommended | `""` | Optional primary passcode required to sign in or elevate to `USR-ADMIN-01`. |
+| `OPERATOR_PASSCODE` | Recommended | `""` | Optional primary passcode required to sign in as `USR-OPS-01`. |
+| `DEMO_LOGIN_ENABLED` | Optional | `true` *(when demo passcodes set; `false` in `.env.example`)* | Set to `false` to disable all hackathon demo logins immediately without rotating primary passcodes. |
+| `DEMO_ADMIN_PASSCODE` | Optional | `""` | Separate server-side passcode for hackathon demo admin profile `USR-DEMO-ADMIN-01`. |
+| `DEMO_OPERATOR_PASSCODE` | Optional | `""` | Separate server-side passcode for hackathon demo operator profile `USR-DEMO-OPS-01`. |
 | `SESSION_SECRET` | Optional | Random 32-byte key | Secret used to sign HMAC-SHA256 Bearer session tokens across restarts. |
 | `PORT` | Optional | `3000` | HTTP port bound by Express (`0.0.0.0:PORT`). |
 

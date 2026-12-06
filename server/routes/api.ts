@@ -34,9 +34,13 @@ import { getAnalyticsReport, getDashboardSummary } from '../services/analyticsSe
 import { createApprovalRequest, decideApprovalRequest } from '../services/approvalService.ts';
 import { getOperationalSettings, recordAuditLog } from '../services/auditService.ts';
 import {
+  checkAuthRateLimit,
+  clearAuthFailures,
   getAuthConfig,
   issueSessionForRole,
+  recordAuthFailure,
   requireAuth,
+  requireNonDemoSession,
   requireRole,
   type AuthenticatedRequest,
 } from '../services/authService.ts';
@@ -121,12 +125,50 @@ apiRouter.post('/auth/session', async (req, res) => {
     res.status(400).json({ error: 'Invalid session request.' });
     return;
   }
+
+  const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+  const rateKey = `${clientIp}:${parsed.data.role}`;
+  const rate = checkAuthRateLimit(rateKey);
+  if (!rate.allowed) {
+    res.status(429).json({
+      error: `Too many failed authentication attempts. Retry in ${rate.retryAfterSeconds || 60}s.`,
+    });
+    return;
+  }
+
   const result = await issueSessionForRole(parsed.data.role, parsed.data.passcode);
   if ('error' in result) {
+    if (result.status === 403) {
+      recordAuthFailure(rateKey);
+    }
     res.status(result.status).json({ error: result.error });
     return;
   }
+
+  clearAuthFailures(rateKey);
   res.json(result);
+});
+
+apiRouter.get('/auth/session', requireAuth, (req: AuthenticatedRequest, res) => {
+  res.json({
+    authenticated: true,
+    user: req.user
+      ? {
+          userId: req.user.userId,
+          name: req.user.name,
+          email: req.user.email,
+          role: req.user.role,
+          isDemoSession: req.user.isDemoSession,
+          expiresAt: new Date(req.user.exp).toISOString(),
+        }
+      : null,
+  });
+});
+
+apiRouter.post('/auth/credentials', requireAuth, requireNonDemoSession, requireRole('admin'), (_req, res) => {
+  res.status(403).json({
+    error: 'Credentials are managed exclusively via server environment configuration.',
+  });
 });
 
 // Protect all operational endpoints with verified Bearer session

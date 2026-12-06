@@ -76,7 +76,14 @@ export function AuditLogsView() {
                       {formatTimestamp(log.timestamp)}
                     </td>
                     <td className="py-2.5 px-4">
-                      <div className="font-medium text-slate-900">{log.actor}</div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-medium text-slate-900">{log.actor}</span>
+                        {log.metadata?.isDemoSession === true && (
+                          <span className="px-1.5 py-0.5 text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200 rounded">
+                            Demo Session
+                          </span>
+                        )}
+                      </div>
                       <div className="text-[11px] text-slate-500 capitalize">{log.actorRole.replace(/_/g, ' ')}</div>
                     </td>
                     <td className="py-2.5 px-4 font-mono text-blue-700">{log.action}</td>

@@ -26,6 +26,7 @@ import type {
 import type { InventoryCheckResult } from '../../server/services/inventoryService';
 
 let inMemoryToken: string | null = null;
+let onUnauthorizedCallback: ((message: string) => void) | null = null;
 
 export function setSessionToken(token: string | null) {
   inMemoryToken = token;
@@ -33,6 +34,10 @@ export function setSessionToken(token: string | null) {
 
 export function getSessionToken(): string | null {
   return inMemoryToken;
+}
+
+export function setUnauthorizedHandler(handler: ((message: string) => void) | null) {
+  onUnauthorizedCallback = handler;
 }
 
 async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
@@ -58,6 +63,10 @@ async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> 
       typeof data === 'object' && data !== null && 'error' in data
         ? String((data as { error: unknown }).error)
         : `Request failed with status ${res.status}`;
+    if (res.status === 401 && path !== '/auth/session' && onUnauthorizedCallback) {
+      inMemoryToken = null;
+      onUnauthorizedCallback(errMsg);
+    }
     throw new Error(errMsg);
   }
   return data as T;
@@ -68,7 +77,7 @@ export const api = {
     apiFetch<{ adminPasscodeRequired: boolean; operatorPasscodeRequired: boolean }>('/auth/config'),
 
   createSession: (role: UserRole, passcode?: string) =>
-    apiFetch<{ token: string; user: UserProfile }>('/auth/session', {
+    apiFetch<{ token: string; user: UserProfile; isDemoSession: boolean; expiresAt: string }>('/auth/session', {
       method: 'POST',
       body: JSON.stringify({ role, passcode }),
     }),

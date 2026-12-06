@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bell, Check, ChevronDown, Menu, Search, Shield, UserCheck } from 'lucide-react';
+import { Bell, Check, ChevronDown, LogOut, Menu, Search, Shield, UserCheck } from 'lucide-react';
 import type { AppNotification, OperationalException, Order, UserProfile, UserRole } from '../../../shared/types';
 import type { InventoryCheckResult } from '../../../server/services/inventoryService';
 import { api } from '../../services/api';
@@ -9,8 +9,10 @@ import { NAV_ITEMS, type NavViewId } from './Sidebar';
 interface TopBarProps {
   activeView: NavViewId;
   user: UserProfile | null;
+  isDemoSession?: boolean;
   storageMode: 'mongodb_atlas' | 'local_persistent_store';
   onSwitchRole: (role: UserRole) => void;
+  onSignOut: () => void;
   onOpenMobileNav: () => void;
   onNavigate: (view: NavViewId, orderId?: string) => void;
 }
@@ -18,8 +20,10 @@ interface TopBarProps {
 export function TopBar({
   activeView,
   user,
+  isDemoSession = false,
   storageMode,
   onSwitchRole,
+  onSignOut,
   onOpenMobileNav,
   onNavigate,
 }: TopBarProps) {
@@ -274,12 +278,17 @@ export function TopBar({
                 {user?.name?.slice(0, 2).toUpperCase() || 'OP'}
               </div>
             )}
-            <div className="hidden sm:block text-left">
+              <div className="hidden sm:block text-left">
               <div className="text-xs font-semibold text-slate-900 leading-tight whitespace-nowrap">
                 {user?.name || 'Operations Lead'}
               </div>
-              <div className="text-[11px] text-slate-500 capitalize leading-tight whitespace-nowrap">
-                {user?.role || 'admin'} role
+              <div className="text-[11px] text-slate-500 capitalize leading-tight whitespace-nowrap flex items-center gap-1.5">
+                <span>{user?.role || 'admin'} role</span>
+                {isDemoSession && (
+                  <span className="px-1.5 py-0.5 text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200 rounded">
+                    Demo
+                  </span>
+                )}
               </div>
             </div>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
@@ -288,7 +297,14 @@ export function TopBar({
           {showProfileMenu && (
             <div className="absolute right-0 mt-1.5 w-64 bg-white border border-slate-200 rounded-md shadow-lg z-40 p-2">
               <div className="px-2.5 py-2 border-b border-slate-100 mb-1.5">
-                <div className="text-xs font-semibold text-slate-900">{user?.name}</div>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-xs font-semibold text-slate-900 truncate">{user?.name}</div>
+                  {isDemoSession && (
+                    <span className="px-1.5 py-0.5 text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200 rounded shrink-0">
+                      Demo Session
+                    </span>
+                  )}
+                </div>
                 <div className="text-[11px] text-slate-500">{user?.email}</div>
                 <div className="text-[11px] text-slate-400 mt-0.5">{user?.department}</div>
               </div>
@@ -325,6 +341,21 @@ export function TopBar({
                 </span>
                 {user?.role === 'operator' && <Check className="w-3.5 h-3.5" />}
               </button>
+              {user && (
+                <div className="border-t border-slate-100 mt-1.5 pt-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowProfileMenu(false);
+                      onSignOut();
+                    }}
+                    className="w-full flex items-center gap-2 px-2.5 py-1.5 text-xs rounded text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    Sign Out
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>

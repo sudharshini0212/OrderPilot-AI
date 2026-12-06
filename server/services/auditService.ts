@@ -7,6 +7,7 @@ import type {
   UserRole,
 } from '../../shared/types.ts';
 import { getCollection } from '../db/connection.ts';
+import { getCurrentAuthContext } from './authContext.ts';
 
 export async function recordAuditLog(params: {
   actor: string;
@@ -18,6 +19,21 @@ export async function recordAuditLog(params: {
   idempotencyKey?: string;
   metadata?: Record<string, unknown>;
 }): Promise<AuditLogEntry> {
+  const authCtx = getCurrentAuthContext();
+  const isDemo = Boolean(params.metadata?.isDemoSession || authCtx?.isDemoSession);
+  const mergedMetadata =
+    isDemo || params.metadata
+      ? {
+          ...(params.metadata || {}),
+          ...(isDemo
+            ? {
+                isDemoSession: true,
+                ...(authCtx ? { sessionUserId: authCtx.userId, sessionRole: authCtx.role } : {}),
+              }
+            : {}),
+        }
+      : undefined;
+
   const entry: AuditLogEntry = {
     auditId: `AUD-${Date.now().toString().slice(-6)}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`,
     timestamp: new Date().toISOString(),
@@ -28,7 +44,7 @@ export async function recordAuditLog(params: {
     entityId: params.entityId,
     summary: params.summary,
     idempotencyKey: params.idempotencyKey,
-    metadata: params.metadata,
+    ...(mergedMetadata ? { metadata: mergedMetadata } : {}),
   };
   await getCollection<AuditLogEntry>('auditLogs').insertOne(entry);
   return entry;

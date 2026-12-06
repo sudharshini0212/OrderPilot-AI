@@ -106,11 +106,46 @@ export const WORKFLOW_TEMPLATES: WorkflowTemplate[] = [
   },
 ];
 
+export function getDemoUserProfiles(): UserProfile[] {
+  const createdAt = hoursAgo(24);
+  return [
+    {
+      userId: 'USR-DEMO-ADMIN-01',
+      name: 'Hackathon Judge (Demo Admin)',
+      email: 'demo-admin@orderpilot.io',
+      role: 'admin',
+      department: 'Hackathon Demo — Full Approval Access',
+      isDemoAccount: true,
+      createdAt,
+    },
+    {
+      userId: 'USR-DEMO-OPS-01',
+      name: 'Hackathon Judge (Demo Operator)',
+      email: 'demo-operator@orderpilot.io',
+      role: 'operator',
+      department: 'Hackathon Demo — Operations Execution',
+      isDemoAccount: true,
+      createdAt,
+    },
+  ];
+}
+
+export async function ensureDemoUsers(): Promise<void> {
+  const usersCol = getCollection<UserProfile>('users');
+  for (const demoUser of getDemoUserProfiles()) {
+    const existing = await usersCol.findOne({ userId: demoUser.userId });
+    if (!existing) {
+      await usersCol.insertOne(demoUser);
+    }
+  }
+}
+
 export async function seedDatabase(forceReset = false): Promise<{ seeded: boolean; counts: Record<string, number> }> {
   const ordersCol = getCollection<Order>('orders');
   const existingOrders = await ordersCol.countDocuments();
 
   if (!forceReset && existingOrders > 0) {
+    await ensureDemoUsers();
     return {
       seeded: false,
       counts: { orders: existingOrders },
@@ -129,6 +164,7 @@ export async function seedDatabase(forceReset = false): Promise<{ seeded: boolea
       role: 'admin',
       department: 'VP Order Operations',
       avatarUrl: '/src/assets/images/avatar_ops_director_1796492025944.jpg',
+      isDemoAccount: false,
       createdAt: hoursAgo(720),
     },
     {
@@ -137,8 +173,10 @@ export async function seedDatabase(forceReset = false): Promise<{ seeded: boolea
       email: 'marcus.chen@orderpilot.io',
       role: 'operator',
       department: 'Fulfilment Operations Specialist',
+      isDemoAccount: false,
       createdAt: hoursAgo(480),
     },
+    ...getDemoUserProfiles(),
   ];
 
   const warehouses: Warehouse[] = [
