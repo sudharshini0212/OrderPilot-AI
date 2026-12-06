@@ -323,7 +323,7 @@ async function applyMongoSchemaValidators(db: Db): Promise<void> {
         required: ['executionId', 'workflowId', 'status', 'idempotencyKey', 'steps'],
         properties: {
           executionId: { bsonType: 'string' },
-          status: { enum: ['running', 'succeeded', 'failed', 'retrying', 'recovered', 'escalated'] },
+          status: { enum: ['running', 'succeeded', 'failed', 'retrying', 'awaiting_approval', 'recovered', 'escalated'] },
         },
       },
     },
@@ -343,7 +343,7 @@ async function applyMongoSchemaValidators(db: Db): Promise<void> {
         required: ['toolExecutionId', 'toolName', 'source', 'status', 'timestamp'],
         properties: {
           toolExecutionId: { bsonType: 'string' },
-          status: { enum: ['succeeded', 'failed'] },
+          status: { enum: ['succeeded', 'failed', 'blocked'] },
         },
       },
     },

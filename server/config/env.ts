@@ -2,15 +2,27 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
+function sanitizeSecret(raw: string | undefined): string {
+  if (!raw) return '';
+  const trimmed = raw.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
 export const ENV = {
   PORT: Number(process.env.PORT || 3000),
-  APP_URL: process.env.APP_URL || `http://localhost:${process.env.PORT || 3000}`,
-  GEMINI_API_KEY: process.env.GEMINI_API_KEY || '',
-  MONGODB_URI: process.env.MONGODB_URI || '',
-  MONGODB_DB_NAME: process.env.MONGODB_DB_NAME || 'orderpilot_ai',
-  ADMIN_PASSCODE: process.env.ADMIN_PASSCODE || '',
-  OPERATOR_PASSCODE: process.env.OPERATOR_PASSCODE || '',
-  SESSION_SECRET: process.env.SESSION_SECRET || '',
+  APP_URL: sanitizeSecret(process.env.APP_URL) || `http://localhost:${process.env.PORT || 3000}`,
+  GEMINI_API_KEY: sanitizeSecret(process.env.GEMINI_API_KEY),
+  MONGODB_URI: sanitizeSecret(process.env.MONGODB_URI),
+  MONGODB_DB_NAME: sanitizeSecret(process.env.MONGODB_DB_NAME) || 'orderpilot_ai',
+  ADMIN_PASSCODE: sanitizeSecret(process.env.ADMIN_PASSCODE),
+  OPERATOR_PASSCODE: sanitizeSecret(process.env.OPERATOR_PASSCODE),
+  SESSION_SECRET: sanitizeSecret(process.env.SESSION_SECRET),
 };
 
 export const ORDER_TRANSITIONS: Record<string, string[]> = {

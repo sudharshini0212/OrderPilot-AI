@@ -31,6 +31,11 @@ export default function App() {
   const [selectedOrderId, setSelectedOrderId] = useState<string | undefined>(undefined);
   const [pendingAgentPrompt, setPendingAgentPrompt] = useState<string | null>(null);
 
+  const [authConfig, setAuthConfig] = useState<{
+    adminPasscodeRequired: boolean;
+    operatorPasscodeRequired: boolean;
+  }>({ adminPasscodeRequired: false, operatorPasscodeRequired: false });
+
   const refreshCounts = async () => {
     try {
       const summary = await api.getDashboard();
@@ -58,7 +63,7 @@ export default function App() {
       const msg = err instanceof Error ? err.message : 'Unable to establish session';
       if (msg.toLowerCase().includes('passcode')) {
         setPasscodePromptRole(role);
-        setAuthError(passcode ? msg : null);
+        setAuthError(passcode !== undefined ? msg : null);
       } else {
         setAuthError(msg);
       }
@@ -67,8 +72,45 @@ export default function App() {
   };
 
   useEffect(() => {
-    authenticate('admin');
+    let active = true;
+    const initAuth = async () => {
+      try {
+        const cfg = await api.getAuthConfig();
+        if (!active) return;
+        setAuthConfig(cfg);
+        if (!cfg.adminPasscodeRequired) {
+          await authenticate('admin');
+        } else if (!cfg.operatorPasscodeRequired) {
+          await authenticate('operator');
+        } else {
+          setPasscodePromptRole('admin');
+          setAuthReady(true);
+        }
+      } catch {
+        if (!active) return;
+        setPasscodePromptRole('admin');
+        setAuthReady(true);
+      }
+    };
+    initAuth();
+    return () => {
+      active = false;
+    };
   }, []);
+
+  const handleSwitchRole = (targetRole: UserRole) => {
+    if (user?.role === targetRole) return;
+    const requiresPasscode =
+      (targetRole === 'admin' && authConfig.adminPasscodeRequired) ||
+      (targetRole === 'operator' && authConfig.operatorPasscodeRequired);
+    if (requiresPasscode) {
+      setAuthError(null);
+      setPasscodeInput('');
+      setPasscodePromptRole(targetRole);
+      return;
+    }
+    authenticate(targetRole);
+  };
 
   const handleNavigate = (view: NavViewId, orderId?: string) => {
     setSelectedOrderId(orderId);
@@ -90,6 +132,10 @@ export default function App() {
     );
   }
 
+  const selectedSignInRole = passcodePromptRole || 'admin';
+  const selectedRoleNeedsPasscode =
+    selectedSignInRole === 'admin' ? authConfig.adminPasscodeRequired : authConfig.operatorPasscodeRequired;
+
   return (
     <div className="min-h-screen flex bg-[#F6F8FB] text-[#0F172A]">
       <Sidebar
@@ -105,7 +151,7 @@ export default function App() {
           activeView={activeView}
           user={user}
           storageMode={storageMode}
-          onSwitchRole={(role) => authenticate(role)}
+          onSwitchRole={handleSwitchRole}
           onOpenMobileNav={() => setMobileNavOpen(true)}
           onNavigate={handleNavigate}
         />
@@ -124,13 +170,14 @@ export default function App() {
 
               <div className="flex gap-2">
                 {(['admin', 'operator'] as UserRole[]).map((roleOption) => {
-                  const selected = (passcodePromptRole || 'admin') === roleOption;
+                  const selected = selectedSignInRole === roleOption;
                   return (
                     <button
                       key={roleOption}
                       type="button"
                       onClick={() => {
                         setPasscodePromptRole(roleOption);
+                        setPasscodeInput('');
                         setAuthError(null);
                       }}
                       className={`flex-1 py-1.5 px-3 text-xs font-medium rounded border capitalize transition-colors ${
@@ -154,23 +201,29 @@ export default function App() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  authenticate(passcodePromptRole || 'admin', passcodeInput);
+                  authenticate(selectedSignInRole, selectedRoleNeedsPasscode ? passcodeInput : undefined);
                 }}
                 className="space-y-3"
               >
-                <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
-                    {(passcodePromptRole || 'admin') === 'admin' ? 'Administrator Passcode' : 'Operator Passcode'}
-                  </label>
-                  <input
-                    type="password"
-                    value={passcodeInput}
-                    onChange={(e) => setPasscodeInput(e.target.value)}
-                    placeholder="Enter passcode"
-                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    required
-                  />
-                </div>
+                {selectedRoleNeedsPasscode ? (
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                      {selectedSignInRole === 'admin' ? 'Administrator Passcode' : 'Operator Passcode'}
+                    </label>
+                    <input
+                      type="password"
+                      value={passcodeInput}
+                      onChange={(e) => setPasscodeInput(e.target.value)}
+                      placeholder="Enter passcode"
+                      className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      required
+                    />
+                  </div>
+                ) : (
+                  <p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded px-3 py-2">
+                    No separate passcode required for {selectedSignInRole} access.
+                  </p>
+                )}
                 <button
                   type="submit"
                   className="w-full px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded hover:bg-blue-700"

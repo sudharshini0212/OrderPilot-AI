@@ -64,6 +64,9 @@ async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> 
 }
 
 export const api = {
+  getAuthConfig: () =>
+    apiFetch<{ adminPasscodeRequired: boolean; operatorPasscodeRequired: boolean }>('/auth/config'),
+
   createSession: (role: UserRole, passcode?: string) =>
     apiFetch<{ token: string; user: UserProfile }>('/auth/session', {
       method: 'POST',

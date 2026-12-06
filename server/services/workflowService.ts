@@ -331,6 +331,21 @@ export async function runWorkflowForOrder(params: {
           syncIfSafe: true,
           actor: params.actor,
         });
+        const openExcs = await getCollection<OperationalException>('exceptions').find({ orderId: order.orderId });
+        for (const ex of openExcs) {
+          if (ex.category === 'payment_order_mismatch' && ex.status !== 'resolved' && ex.status !== 'auto_resolved') {
+            await getCollection<OperationalException>('exceptions').updateOne(
+              { exceptionId: ex.exceptionId },
+              {
+                $set: {
+                  status: 'auto_resolved',
+                  resolvedAt: new Date().toISOString(),
+                  autoActionTaken: `Synchronized via WF-05 for ${order.orderId}`,
+                },
+              }
+            );
+          }
+        }
         steps[2] = {
           ...steps[2],
           status: 'completed',

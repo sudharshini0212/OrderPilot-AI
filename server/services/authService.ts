@@ -49,17 +49,29 @@ function constantTimeComparePasscode(provided: string, expected: string): boolea
   return crypto.timingSafeEqual(h1, h2);
 }
 
+export function getAuthConfig(): {
+  adminPasscodeRequired: boolean;
+  operatorPasscodeRequired: boolean;
+} {
+  return {
+    adminPasscodeRequired: Boolean(ENV.ADMIN_PASSCODE),
+    operatorPasscodeRequired: Boolean(ENV.OPERATOR_PASSCODE),
+  };
+}
+
 export async function issueSessionForRole(
   role: UserRole,
   passcode?: string
 ): Promise<{ token: string; user: UserProfile } | { error: string; status: number }> {
+  const providedPasscode = typeof passcode === 'string' ? passcode.trim() : '';
+
   if (role === 'admin' && ENV.ADMIN_PASSCODE) {
-    if (!passcode || !constantTimeComparePasscode(passcode, ENV.ADMIN_PASSCODE)) {
+    if (!providedPasscode || !constantTimeComparePasscode(providedPasscode, ENV.ADMIN_PASSCODE)) {
       return { error: 'Invalid administrator passcode.', status: 403 };
     }
   }
   if (role === 'operator' && ENV.OPERATOR_PASSCODE) {
-    if (!passcode || !constantTimeComparePasscode(passcode, ENV.OPERATOR_PASSCODE)) {
+    if (!providedPasscode || !constantTimeComparePasscode(providedPasscode, ENV.OPERATOR_PASSCODE)) {
       return { error: 'Invalid operator passcode.', status: 403 };
     }
   }

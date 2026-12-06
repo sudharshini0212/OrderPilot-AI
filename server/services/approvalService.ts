@@ -8,6 +8,7 @@ import type {
   PaymentTransaction,
   RiskSeverity,
   Warehouse,
+  WorkflowExecution,
 } from '../../shared/types.ts';
 import { getCollection } from '../db/connection.ts';
 import { createNotification, recordAuditLog } from './auditService.ts';
@@ -177,6 +178,40 @@ export async function decideApprovalRequest(params: {
         { exceptionId: approval.exceptionId },
         { $set: { status: 'escalated' } }
       );
+    } else {
+      const linkedExcs = await getCollection<OperationalException>('exceptions').find({
+        orderId: approval.orderId,
+        approvalId: approval.approvalId,
+      });
+      for (const ex of linkedExcs) {
+        await getCollection<OperationalException>('exceptions').updateOne(
+          { exceptionId: ex.exceptionId },
+          { $set: { status: 'escalated' } }
+        );
+      }
+    }
+
+    const wfCol = getCollection<WorkflowExecution>('workflowExecutions');
+    const pendingWfs = await wfCol.find({ orderId: approval.orderId, status: 'awaiting_approval' });
+    for (const wf of pendingWfs) {
+      await wfCol.updateOne(
+        { executionId: wf.executionId },
+        {
+          $set: {
+            status: 'escalated',
+            lastExecutedAt: now,
+            finalOutcome: `Workflow halted: approval ${approval.approvalId} rejected (${params.comments || 'Rejected by administrator'}).`,
+          },
+        }
+      );
+      await recordAuditLog({
+        actor: params.decidedBy,
+        actorRole: 'admin',
+        action: 'workflow.halted_approval_rejected',
+        entityType: 'workflow',
+        entityId: wf.executionId,
+        summary: `Halted workflow ${wf.executionId} after approval ${approval.approvalId} was rejected.`,
+      });
     }
 
     await recordAuditLog({
@@ -309,8 +344,61 @@ export async function decideApprovalRequest(params: {
   if (approval.exceptionId) {
     await getCollection<OperationalException>('exceptions').updateOne(
       { exceptionId: approval.exceptionId },
-      { $set: { status: 'resolved', resolvedAt: now } }
+      { $set: { status: 'resolved', resolvedAt: now, autoActionTaken: executionResult } }
     );
+  } else if (approval.proposedAction === 'issue_refund' || approval.proposedAction === 'customer_compensation') {
+    const targetCategory = approval.proposedAction === 'issue_refund' ? 'payment_order_mismatch' : 'failed_delivery';
+    const matchingExcs = await getCollection<OperationalException>('exceptions').find({ orderId: approval.orderId });
+    for (const ex of matchingExcs) {
+      if (ex.category === targetCategory && ex.status !== 'resolved' && ex.status !== 'auto_resolved') {
+        await getCollection<OperationalException>('exceptions').updateOne(
+          { exceptionId: ex.exceptionId },
+          { $set: { status: 'resolved', resolvedAt: now, autoActionTaken: executionResult } }
+        );
+      }
+    }
+  }
+
+  // Resume any awaiting-approval or escalated workflows for this order
+  const wfCol = getCollection<WorkflowExecution>('workflowExecutions');
+  const orderWfs = await wfCol.find({ orderId: approval.orderId });
+  for (const wf of orderWfs) {
+    const shouldResume =
+      wf.status === 'awaiting_approval' ||
+      (wf.status === 'escalated' && wf.workflowId === 'WF-06' && approval.proposedAction === 'customer_compensation');
+    if (shouldResume) {
+      const resumedSteps = wf.steps.map((s) =>
+        s.status === 'skipped' || s.status === 'failed'
+          ? {
+              ...s,
+              status: 'completed' as const,
+              completedAt: now,
+              message: `Resumed & completed via approval ${approval.approvalId}`,
+            }
+          : s
+      );
+      await wfCol.updateOne(
+        { executionId: wf.executionId },
+        {
+          $set: {
+            status: 'recovered',
+            steps: resumedSteps,
+            lastExecutedAt: now,
+            completedAt: now,
+            finalOutcome: `Resumed and recovered after approval ${approval.approvalId}: ${executionResult}`,
+          },
+          $unset: { failureReason: '' },
+        }
+      );
+      await recordAuditLog({
+        actor: params.decidedBy,
+        actorRole: 'admin',
+        action: 'workflow.resumed_after_approval',
+        entityType: 'workflow',
+        entityId: wf.executionId,
+        summary: `Resumed workflow ${wf.executionId} (${wf.workflowId}) after approval ${approval.approvalId}`,
+      });
+    }
   }
 
   await recordAuditLog({

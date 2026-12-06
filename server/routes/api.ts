@@ -34,6 +34,7 @@ import { getAnalyticsReport, getDashboardSummary } from '../services/analyticsSe
 import { createApprovalRequest, decideApprovalRequest } from '../services/approvalService.ts';
 import { getOperationalSettings, recordAuditLog } from '../services/auditService.ts';
 import {
+  getAuthConfig,
   issueSessionForRole,
   requireAuth,
   requireRole,
@@ -103,6 +104,10 @@ apiRouter.get('/health/db/audit', async (req, res) => {
       error: err instanceof Error ? err.message : 'Database audit failed',
     });
   }
+});
+
+apiRouter.get('/auth/config', (_req, res) => {
+  res.json(getAuthConfig());
 });
 
 apiRouter.post('/auth/session', async (req, res) => {
