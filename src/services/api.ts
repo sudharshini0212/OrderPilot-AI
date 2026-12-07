@@ -9,6 +9,7 @@ import type {
   DeliveryStatus,
   EvaluationRunSummary,
   InventoryRecord,
+  ManualMcpInvestigationResult,
   OperationalException,
   OperationalSettings,
   Order,
@@ -40,6 +41,36 @@ export function setUnauthorizedHandler(handler: ((message: string) => void) | nu
   onUnauthorizedCallback = handler;
 }
 
+export class ApiError extends Error {
+  status: number;
+  errorCode?: string;
+  retryAfterSeconds?: number;
+  canUseManualFallback?: boolean;
+  detectedOrderIds?: string[];
+  session?: AgentSessionRecord;
+
+  constructor(
+    message: string,
+    status: number,
+    meta?: {
+      errorCode?: string;
+      retryAfterSeconds?: number;
+      canUseManualFallback?: boolean;
+      detectedOrderIds?: string[];
+      session?: AgentSessionRecord;
+    }
+  ) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.errorCode = meta?.errorCode;
+    this.retryAfterSeconds = meta?.retryAfterSeconds;
+    this.canUseManualFallback = meta?.canUseManualFallback;
+    this.detectedOrderIds = meta?.detectedOrderIds;
+    this.session = meta?.session;
+  }
+}
+
 async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
@@ -59,15 +90,26 @@ async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> 
   }
 
   if (!res.ok) {
+    const obj = typeof data === 'object' && data !== null ? (data as Record<string, unknown>) : {};
     const errMsg =
-      typeof data === 'object' && data !== null && 'error' in data
-        ? String((data as { error: unknown }).error)
-        : `Request failed with status ${res.status}`;
+      'error' in obj && obj.error ? String(obj.error) : `Request failed with status ${res.status}`;
     if (res.status === 401 && path !== '/auth/session' && onUnauthorizedCallback) {
       inMemoryToken = null;
       onUnauthorizedCallback(errMsg);
     }
-    throw new Error(errMsg);
+    throw new ApiError(errMsg, res.status, {
+      errorCode: typeof obj.errorCode === 'string' ? obj.errorCode : undefined,
+      retryAfterSeconds: typeof obj.retryAfterSeconds === 'number' ? obj.retryAfterSeconds : undefined,
+      canUseManualFallback:
+        typeof obj.canUseManualFallback === 'boolean' ? obj.canUseManualFallback : undefined,
+      detectedOrderIds: Array.isArray(obj.detectedOrderIds)
+        ? obj.detectedOrderIds.filter((x): x is string => typeof x === 'string')
+        : undefined,
+      session:
+        typeof obj.session === 'object' && obj.session !== null
+          ? (obj.session as AgentSessionRecord)
+          : undefined,
+    });
   }
   return data as T;
 }
@@ -313,7 +355,7 @@ export const api = {
       { method: 'POST' }
     ),
 
-  getMcpCapabilities: () =>
+  getMcpCapabilities: (refresh = false) =>
     apiFetch<{
       connected: boolean;
       endpoint: string;
@@ -324,7 +366,7 @@ export const api = {
       resources: Array<{ uri: string; name: string; description?: string }>;
       prompts: Array<{ name: string; description?: string }>;
       recentExecutions: ToolExecutionLog[];
-    }>('/mcp/capabilities'),
+    }>(`/mcp/capabilities${refresh ? '?refresh=true' : ''}`),
 
   callMcpTool: (toolName: string, args: Record<string, unknown>) =>
     apiFetch<{ parsedResult: unknown; isError: boolean; durationMs: number; log: ToolExecutionLog }>(
@@ -358,6 +400,12 @@ export const api = {
     apiFetch<{ session: AgentSessionRecord }>('/agent/run', {
       method: 'POST',
       body: JSON.stringify({ instruction }),
+    }),
+
+  runManualMcpInvestigation: (instruction: string, orderId?: string) =>
+    apiFetch<{ investigation: ManualMcpInvestigationResult }>('/agent/manual-investigate', {
+      method: 'POST',
+      body: JSON.stringify({ instruction, orderId }),
     }),
 
   getAnalytics: (params?: { status?: string; category?: string; baselineMinutes?: number }) => {

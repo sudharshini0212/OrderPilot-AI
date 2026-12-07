@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test:auth": "tsx --test server/tests/auth.test.ts"
+    "test:auth": "tsx --test server/tests/auth.test.ts",
+    "test:agent": "tsx --test server/tests/geminiQuota.test.ts"
   },
   "dependencies": {
     "@google/genai": "^3.7.0",

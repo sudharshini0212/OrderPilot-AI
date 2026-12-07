@@ -333,10 +333,32 @@ export interface AgentSessionRecord {
   steps: AgentStepTrace[];
   toolsDiscoveredCount: number;
   toolsExecutedCount: number;
+  geminiCallsCount?: number;
   finalResponse: string;
   createdApprovalIds: string[];
   totalDurationMs: number;
   createdAt: string;
+}
+
+export interface ManualMcpInvestigationToolOutput {
+  toolName: string;
+  inputParams: Record<string, unknown>;
+  durationMs: number;
+  isError: boolean;
+  result: unknown;
+}
+
+export interface ManualMcpInvestigationResult {
+  mode: 'manual_mcp_readonly';
+  aiUsed: false;
+  label: string;
+  instruction: string;
+  targetOrderIds: string[];
+  executedAt: string;
+  totalDurationMs: number;
+  toolsExecuted: ManualMcpInvestigationToolOutput[];
+  findings: string[];
+  note: string;
 }
 
 export interface AuditLogEntry {

@@ -15,7 +15,7 @@ import type {
   WorkflowExecution,
   WorkflowTemplate,
 } from '../../shared/types.ts';
-import { runOrderPilotAgent } from '../agent/orderPilotAgent.ts';
+import { GeminiAgentError, runManualMcpInvestigation, runOrderPilotAgent } from '../agent/orderPilotAgent.ts';
 import {
   getCollection,
   getStorageStatus,
@@ -27,6 +27,7 @@ import {
   callMcpTool,
   discoverMcpCapabilities,
   getMcpPrompt,
+  invalidateOperationalContextCache,
   readMcpResource,
   verifyMcpConnectivity,
 } from '../mcp/mcpClient.ts';
@@ -325,6 +326,7 @@ apiRouter.post('/orders', async (req: AuthenticatedRequest, res) => {
     if (result.duplicateDetected && !result.idempotentReplay) {
       await detectOrderExceptions(result.order.orderId);
     }
+    invalidateOperationalContextCache();
     res.status(result.idempotentReplay ? 200 : 201).json(result);
   } catch (err) {
     res.status(400).json({ error: err instanceof Error ? err.message : 'Failed to create order' });
@@ -363,6 +365,7 @@ apiRouter.post('/orders/:orderId/transition', async (req: AuthenticatedRequest, 
     res.status(400).json({ error: result.message });
     return;
   }
+  invalidateOperationalContextCache();
   res.json(result);
 });
 
@@ -392,6 +395,7 @@ apiRouter.delete('/orders/:orderId', requireRole('admin'), async (req: Authentic
     reason,
     actor: req.user?.name || 'Admin',
   });
+  if (result.success) invalidateOperationalContextCache();
   res.status(result.success ? 200 : 400).json(result);
 });
 
@@ -470,6 +474,7 @@ apiRouter.post('/inventory/reserve', async (req: AuthenticatedRequest, res) => {
     warehouseId: parsed.data.warehouseId,
     actor: req.user?.name || 'Operator',
   });
+  if (result.success) invalidateOperationalContextCache();
   res.status(result.success ? 200 : 409).json(result);
 });
 
@@ -489,6 +494,7 @@ apiRouter.post('/inventory/restock', requireRole('admin'), async (req: Authentic
     ...parsed.data,
     actor: req.user?.name || 'Admin',
   });
+  if (result.success) invalidateOperationalContextCache();
   res.status(result.success ? 200 : 400).json(result);
 });
 
@@ -514,6 +520,7 @@ apiRouter.post('/payments', async (req: AuthenticatedRequest, res) => {
     ...parsed.data,
     actor: req.user?.name || 'Operator',
   });
+  if (result.success) invalidateOperationalContextCache();
   res.status(result.success ? 201 : 400).json(result);
 });
 
@@ -528,6 +535,7 @@ apiRouter.post('/payments/:orderId/verify', async (req: AuthenticatedRequest, re
     res.status(404).json(result);
     return;
   }
+  invalidateOperationalContextCache();
   res.json(result);
 });
 
@@ -583,6 +591,7 @@ apiRouter.post('/shipments', async (req: AuthenticatedRequest, res) => {
     ...parsed.data,
     actor: req.user?.name || 'Operator',
   });
+  if (result.success) invalidateOperationalContextCache();
   res.status(result.success ? 201 : 400).json(result);
 });
 
@@ -612,6 +621,7 @@ apiRouter.patch('/shipments/:shipmentId/status', async (req: AuthenticatedReques
     ...parsed.data,
     actor: req.user?.name || 'Operator',
   });
+  if (result.success) invalidateOperationalContextCache();
   res.status(result.success ? 200 : 404).json(result);
 });
 
@@ -624,6 +634,7 @@ apiRouter.get('/exceptions', async (_req, res) => {
 apiRouter.post('/exceptions/scan', async (req, res) => {
   const orderId = typeof req.body?.orderId === 'string' ? req.body.orderId : undefined;
   const result = await detectOrderExceptions(orderId);
+  invalidateOperationalContextCache();
   res.json(result);
 });
 
@@ -632,6 +643,7 @@ apiRouter.post('/exceptions/:exceptionId/resolve', async (req: AuthenticatedRequ
     exceptionId: req.params.exceptionId,
     actor: req.user?.name || 'Operator',
   });
+  if (result.success) invalidateOperationalContextCache();
   res.status(result.success ? 200 : 404).json(result);
 });
 
@@ -658,6 +670,7 @@ apiRouter.post('/approvals/:approvalId/decide', requireRole('admin'), async (req
     decidedBy: `${req.user?.name || 'Admin'} (Admin)`,
     comments: parsed.data.comments,
   });
+  if (result.success) invalidateOperationalContextCache();
   res.status(result.success ? 200 : 400).json(result);
 });
 
@@ -689,6 +702,7 @@ apiRouter.post('/workflows/run', async (req: AuthenticatedRequest, res) => {
       idempotencyKey: parsed.data.idempotencyKey,
       actor: req.user?.name || 'Operator',
     });
+    invalidateOperationalContextCache();
     res.status(201).json({ execution });
   } catch (err) {
     res.status(400).json({ error: err instanceof Error ? err.message : 'Failed to run workflow' });
@@ -704,9 +718,10 @@ apiRouter.post('/workflows/executions/:executionId/retry', async (req: Authentic
 });
 
 // MCP Discovery, Resource Reader, Prompt Getter, & Activity Logs
-apiRouter.get('/mcp/capabilities', async (_req, res) => {
+apiRouter.get('/mcp/capabilities', async (req, res) => {
   try {
-    const caps = await discoverMcpCapabilities();
+    const forceRefresh = req.query.refresh === 'true';
+    const caps = await discoverMcpCapabilities({ forceRefresh });
     const logs = await getCollection<ToolExecutionLog>('toolExecutions').find({}, { timestamp: -1 }, 40);
     res.json({ ...caps, recentExecutions: logs });
   } catch (err) {
@@ -804,8 +819,44 @@ apiRouter.post('/agent/run', async (req: AuthenticatedRequest, res) => {
     });
     res.json({ session });
   } catch (err) {
+    if (err instanceof GeminiAgentError) {
+      res.status(err.statusCode).json({
+        error: err.message,
+        errorCode: err.errorCode,
+        retryAfterSeconds: err.retryAfterSeconds,
+        canUseManualFallback: err.canUseManualFallback,
+        detectedOrderIds: err.detectedOrderIds,
+        session: err.session,
+      });
+      return;
+    }
     const message = err instanceof Error ? err.message : 'Agent execution failed';
-    res.status(502).json({ error: message });
+    res.status(502).json({ error: message, canUseManualFallback: true });
+  }
+});
+
+apiRouter.post('/agent/manual-investigate', async (req: AuthenticatedRequest, res) => {
+  const parsed = z
+    .object({
+      instruction: z.string().min(3).max(2000),
+      orderId: z.string().max(40).optional(),
+    })
+    .safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Please provide a valid instruction or orderId for manual MCP inspection.' });
+    return;
+  }
+  try {
+    const investigation = await runManualMcpInvestigation({
+      instruction: parsed.data.instruction,
+      orderId: parsed.data.orderId,
+      actor: req.user?.name || 'Operator',
+    });
+    res.json({ investigation });
+  } catch (err) {
+    res.status(500).json({
+      error: err instanceof Error ? err.message : 'Manual MCP investigation failed',
+    });
   }
 });
 
@@ -881,6 +932,7 @@ apiRouter.put('/settings', requireRole('admin'), async (req: AuthenticatedReques
 apiRouter.post('/admin/seed', requireRole('admin'), async (req: AuthenticatedRequest, res) => {
   try {
     const result = await seedDatabase(true);
+    invalidateOperationalContextCache();
     await recordAuditLog({
       actor: req.user?.name || 'Admin',
       actorRole: 'admin',

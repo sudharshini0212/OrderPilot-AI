@@ -20,21 +20,6 @@
   ],
   "customers": [
     {
-      "customerId": "CUST-101",
-      "name": "Meridian Architecture Group",
-      "email": "procurement@meridianarch.com",
-      "phone": "+1-212-555-0142",
-      "tier": "enterprise",
-      "shippingAddress": {
-        "street": "450 Lexington Ave, Suite 1400",
-        "city": "New York",
-        "state": "NY",
-        "postalCode": "10017",
-        "country": "US"
-      },
-      "createdAt": "2026-11-02T11:20:08.527Z"
-    },
-    {
       "customerId": "CUST-102",
       "name": "Northstar FinTech Labs",
       "email": "ops@northstarfintech.io",
@@ -198,21 +183,24 @@
         "country": "US"
       },
       "createdAt": "2026-11-27T01:20:08.527Z"
+    },
+    {
+      "customerId": "CUST-101",
+      "name": "Apex Retail Group",
+      "email": "ops@apexretail.test",
+      "phone": "555-0101",
+      "tier": "enterprise",
+      "shippingAddress": {
+        "street": "100 Market St",
+        "city": "Newark",
+        "state": "NJ",
+        "postalCode": "07102",
+        "country": "US"
+      },
+      "createdAt": "2026-12-07T15:15:37.641Z"
     }
   ],
   "products": [
-    {
-      "productId": "PRD-01",
-      "sku": "SKU-PRO-4KMON",
-      "name": "UltraView 32\" 4K Studio Monitor",
-      "category": "Displays",
-      "unitPrice": 649,
-      "reorderThreshold": 15,
-      "reorderQuantity": 40,
-      "weightKg": 7.4,
-      "status": "active",
-      "createdAt": "2026-10-29T07:20:08.527Z"
-    },
     {
       "productId": "PRD-02",
       "sku": "SKU-DOCK-TB4",
@@ -392,6 +380,18 @@
       "weightKg": 3.2,
       "status": "active",
       "createdAt": "2026-10-29T07:20:08.527Z"
+    },
+    {
+      "productId": "PRD-01",
+      "sku": "SKU-PRO-HUB",
+      "name": "Pro Studio Hub",
+      "category": "Hardware",
+      "unitPrice": 120,
+      "reorderThreshold": 5,
+      "reorderQuantity": 25,
+      "weightKg": 1.2,
+      "status": "active",
+      "createdAt": "2026-12-07T15:15:37.641Z"
     }
   ],
   "orders": [
@@ -1530,61 +1530,6 @@
       "updatedAt": "2026-12-05T10:20:08.528Z"
     },
     {
-      "orderId": "ORD1025",
-      "customerId": "CUST-101",
-      "customerName": "Meridian Architecture Group",
-      "products": [
-        {
-          "productId": "PRD-01",
-          "sku": "SKU-PRO-4KMON",
-          "productName": "UltraView 32\" 4K Studio Monitor",
-          "quantity": 2,
-          "unitPrice": 649
-        },
-        {
-          "productId": "PRD-03",
-          "sku": "SKU-KB-MECH75",
-          "productName": "TactilePro 75% Aluminum Keyboard",
-          "quantity": 2,
-          "unitPrice": 179
-        }
-      ],
-      "quantities": [
-        2,
-        2
-      ],
-      "totalAmount": 1656,
-      "paymentStatus": "pending",
-      "inventoryStatus": "unallocated",
-      "fulfilmentStatus": "awaiting",
-      "deliveryStatus": "not_dispatched",
-      "orderStatus": "pending",
-      "assignedWarehouseId": "WH-EAST",
-      "idempotencyKey": "IDEMP-ORD1025",
-      "isDemoRecord": true,
-      "notes": "Webhook missed: payment succeeded on demo gateway but order still pending",
-      "timeline": [
-        {
-          "eventId": "EVT-ORD1025-1",
-          "timestamp": "2026-12-05T07:20:08.528Z",
-          "stage": "Order Intake",
-          "actor": "Order Intake Gateway",
-          "summary": "Order ORD1025 submitted for $1,656",
-          "status": "completed"
-        },
-        {
-          "eventId": "EVT-ORD1025-2",
-          "timestamp": "2026-12-05T07:20:08.528Z",
-          "stage": "Current State",
-          "actor": "OrderPilot Operations",
-          "summary": "Order status: pending · Payment: pending · Fulfilment: awaiting",
-          "status": "pending"
-        }
-      ],
-      "createdAt": "2026-12-05T07:20:08.528Z",
-      "updatedAt": "2026-12-05T07:20:08.528Z"
-    },
-    {
       "orderId": "ORD1026",
       "customerId": "CUST-104",
       "customerName": "Cobalt Robotics Inc.",
@@ -1724,6 +1669,34 @@
       ],
       "createdAt": "2026-12-05T09:32:08.528Z",
       "updatedAt": "2026-12-05T10:32:08.528Z"
+    },
+    {
+      "orderId": "ORD1025",
+      "customerId": "CUST-101",
+      "customerName": "Apex Retail Group",
+      "products": [
+        {
+          "productId": "PRD-01",
+          "sku": "SKU-PRO-HUB",
+          "productName": "Pro Studio Hub",
+          "quantity": 2,
+          "unitPrice": 120
+        }
+      ],
+      "quantities": [
+        2
+      ],
+      "totalAmount": 240,
+      "paymentStatus": "pending",
+      "inventoryStatus": "unallocated",
+      "fulfilmentStatus": "awaiting",
+      "deliveryStatus": "not_dispatched",
+      "orderStatus": "pending",
+      "assignedWarehouseId": "WH-EAST",
+      "isDemoRecord": true,
+      "timeline": [],
+      "createdAt": "2026-12-07T15:15:37.641Z",
+      "updatedAt": "2026-12-07T15:15:37.641Z"
     }
   ],
   "inventory": [
@@ -2678,22 +2651,6 @@
       "updatedAt": "2026-12-05T10:20:08.528Z"
     },
     {
-      "paymentId": "PAY-2025",
-      "orderId": "ORD1025",
-      "customerId": "CUST-101",
-      "amount": 1656,
-      "orderTotalSnapshot": 1656,
-      "currency": "USD",
-      "method": "corporate_card",
-      "status": "succeeded",
-      "verified": true,
-      "mismatchDetected": true,
-      "isDemoTransaction": true,
-      "gatewayRef": "DEMO-GW-10025",
-      "createdAt": "2026-12-05T07:20:08.528Z",
-      "updatedAt": "2026-12-05T07:20:08.528Z"
-    },
-    {
       "paymentId": "PAY-2026",
       "orderId": "ORD1026",
       "customerId": "CUST-104",
@@ -2758,6 +2715,22 @@
       "gatewayRef": "DEMO-GW-10099-DUP",
       "createdAt": "2026-12-05T03:32:08.528Z",
       "updatedAt": "2026-12-05T03:32:08.528Z"
+    },
+    {
+      "paymentId": "PAY-1025-1",
+      "orderId": "ORD1025",
+      "customerId": "CUST-101",
+      "amount": 240,
+      "orderTotalSnapshot": 240,
+      "currency": "USD",
+      "method": "corporate_card",
+      "status": "succeeded",
+      "verified": true,
+      "mismatchDetected": false,
+      "isDemoTransaction": true,
+      "gatewayRef": "GW-1025-SAFE",
+      "createdAt": "2026-12-07T15:15:37.641Z",
+      "updatedAt": "2026-12-07T15:15:37.641Z"
     }
   ],
   "shipments": [
@@ -3011,28 +2984,6 @@
   ],
   "exceptions": [
     {
-      "exceptionId": "EXC-5001",
-      "scenarioCode": "A",
-      "orderId": "ORD1025",
-      "category": "payment_order_mismatch",
-      "severity": "high",
-      "title": "Payment Verified on Gateway but Order Pending",
-      "description": "Order ORD1025 remains in pending state despite succeeded demo payment PAY-2025 ($1,656).",
-      "evidence": {
-        "paymentId": "PAY-2025",
-        "paymentStatus": "succeeded",
-        "orderStatus": "pending",
-        "amount": 1656
-      },
-      "recommendedResolution": "Sync payment verification to ORD1025, validate order, and trigger stock allocation.",
-      "requiresHumanApproval": false,
-      "status": "open",
-      "retryCount": 0,
-      "maxRetries": 3,
-      "idempotencyKey": "EXC-KEY-ORD1025-A",
-      "detectedAt": "2026-12-05T08:20:08.528Z"
-    },
-    {
       "exceptionId": "EXC-5002",
       "scenarioCode": "B",
       "orderId": "ORD1026",
@@ -3216,6 +3167,26 @@
       "idempotencyKey": "EXC-KEY-ORD1021-A",
       "detectedAt": "2026-12-05T00:20:08.528Z",
       "resolvedAt": "2026-12-05T00:26:08.528Z"
+    },
+    {
+      "exceptionId": "EXC-TEST-1025",
+      "scenarioCode": "A",
+      "orderId": "ORD1025",
+      "category": "payment_order_mismatch",
+      "severity": "medium",
+      "title": "Captured payment pending order sync",
+      "description": "Payment succeeded at gateway while order paymentStatus remained pending.",
+      "evidence": {
+        "paymentId": "PAY-1025-1",
+        "amount": 240
+      },
+      "recommendedResolution": "Verify payment and synchronize order paymentStatus safely.",
+      "requiresHumanApproval": false,
+      "status": "open",
+      "retryCount": 0,
+      "maxRetries": 3,
+      "idempotencyKey": "TEST-ORD1025-SCEN-A",
+      "detectedAt": "2026-12-07T15:15:37.641Z"
     }
   ],
   "approvals": [
@@ -3762,6 +3733,113 @@
         }
       ],
       "finalResponse": "Investigation of ORD1022 confirmed duplicate demo gateway capture PAY-2099 ($1,080) alongside PAY-2022. Because refunds require human sign-off, approval request APR-7001 has been queued in the Approval Centre."
+    },
+    {
+      "sessionId": "SES-A9717661",
+      "instruction": "Investigate order ORD1025.",
+      "actor": "Test Operator",
+      "model": "gemini-4-hydrogen",
+      "status": "failed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "phase": "context",
+          "summary": "Pre-fetched MCP order snapshot for ORD1025: {\n  \"order\": {\n    \"orderId\": \"ORD1025\",\n    \"customerId\": \"CUST-101\",\n    \"customerName\": \"Apex Retail Group\",\n    \"products\": [\n      {\n  ",
+          "toolName": "get_order_details",
+          "toolInput": {
+            "orderId": "ORD1025"
+          },
+          "toolStatus": "succeeded",
+          "durationMs": 11
+        },
+        {
+          "stepNumber": 2,
+          "phase": "context",
+          "summary": "Extracted entities (Orders: ORD1025, Exceptions: none, SKUs: none) and loaded MCP operational KPIs & approval thresholds ($250, stuck>24h).",
+          "durationMs": 149
+        },
+        {
+          "stepNumber": 3,
+          "phase": "tool_discovery",
+          "summary": "Connected to orderpilot-mcp-server (Streamable HTTP) capabilities: 16 tools, 4 resources, 3 prompts.",
+          "durationMs": 40
+        },
+        {
+          "stepNumber": 4,
+          "phase": "verification",
+          "summary": "Agent execution halted cleanly (GEMINI_QUOTA_EXHAUSTED): Gemini API quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-4-hydrogen). Automatic retries were skipped to preserve quota. Retry suggested in ~43s. Use \"Manual MCP Inspect (No AI)\" for a read-only MCP tool investigation.",
+          "toolStatus": "failed"
+        }
+      ],
+      "toolsDiscoveredCount": 16,
+      "toolsExecutedCount": 1,
+      "geminiCallsCount": 1,
+      "finalResponse": "Gemini API quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-4-hydrogen). Automatic retries were skipped to preserve quota. Retry suggested in ~43s. Use \"Manual MCP Inspect (No AI)\" for a read-only MCP tool investigation.",
+      "createdApprovalIds": [],
+      "totalDurationMs": 190,
+      "createdAt": "2026-12-07T15:15:37.851Z"
+    },
+    {
+      "sessionId": "SES-6B687925",
+      "instruction": "Investigate order ORD1025.",
+      "actor": "Test Operator",
+      "model": "gemini-4-hydrogen",
+      "status": "completed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "phase": "context",
+          "summary": "Pre-fetched MCP order snapshot for ORD1025: {\n  \"order\": {\n    \"orderId\": \"ORD1025\",\n    \"customerId\": \"CUST-101\",\n    \"customerName\": \"Apex Retail Group\",\n    \"products\": [\n      {\n  ",
+          "toolName": "get_order_details",
+          "toolInput": {
+            "orderId": "ORD1025"
+          },
+          "toolStatus": "succeeded",
+          "durationMs": 6
+        },
+        {
+          "stepNumber": 2,
+          "phase": "context",
+          "summary": "Extracted entities (Orders: ORD1025, Exceptions: none, SKUs: none) and loaded MCP operational KPIs & approval thresholds ($250, stuck>24h).",
+          "durationMs": 8
+        },
+        {
+          "stepNumber": 3,
+          "phase": "tool_discovery",
+          "summary": "Reused cached orderpilot-mcp-server (Streamable HTTP) capabilities: 16 tools, 4 resources, 3 prompts.",
+          "durationMs": 0
+        },
+        {
+          "stepNumber": 4,
+          "phase": "tool_execution",
+          "summary": "Payment PAY-1025-1 succeeded ($240) on demo gateway, but ORD1025 is still marked 'pending' / 'pending'.",
+          "toolName": "verify_payment",
+          "toolInput": {
+            "orderId": "ORD1025",
+            "syncIfSafe": false
+          },
+          "toolStatus": "succeeded",
+          "durationMs": 6
+        },
+        {
+          "stepNumber": 5,
+          "phase": "analysis",
+          "summary": "Iteration 1/5 (1 Gemini call(s)): Analyzed 1 MCP tool result(s) (1 succeeded, 0 policy-blocked, 0 failed). Continuing reasoning toward next operational action or final synthesis."
+        },
+        {
+          "stepNumber": 6,
+          "phase": "verification",
+          "summary": "Verified persisted state after 2 MCP execution(s) and 2 Gemini call(s). Orders checked: [ORD1025(status=pending, payment=pending, inv=unallocated)]. Queued approvals confirmed: [none].",
+          "durationMs": 0
+        }
+      ],
+      "toolsDiscoveredCount": 16,
+      "toolsExecutedCount": 2,
+      "geminiCallsCount": 2,
+      "finalResponse": "ORD1025 payment transaction PAY-1025-1 ($240) is verified; safe to synchronize.",
+      "createdApprovalIds": [],
+      "totalDurationMs": 15,
+      "createdAt": "2026-12-07T15:15:37.940Z"
     }
   ],
   "toolExecutions": [
@@ -3805,6 +3883,130 @@
       "resultSummary": "Created approval request APR-7001 pending Admin review",
       "durationMs": 15,
       "timestamp": "2026-12-05T04:20:08.528Z"
+    },
+    {
+      "toolExecutionId": "TOOL-36CA7808",
+      "sessionId": "SES-A9717661",
+      "toolName": "get_order_details",
+      "source": "agent_loop",
+      "inputParams": {
+        "orderId": "ORD1025"
+      },
+      "status": "succeeded",
+      "resultSummary": "{\n  \"order\": {\n    \"orderId\": \"ORD1025\",\n    \"customerId\": \"CUST-101\",\n    \"customerName\": \"Apex Retail Group\",\n    \"products\": [\n      {\n  ",
+      "durationMs": 11,
+      "timestamp": "2026-12-07T15:15:37.808Z"
+    },
+    {
+      "toolExecutionId": "TOOL-BED67907",
+      "toolName": "get_operational_metrics",
+      "source": "direct_mcp",
+      "inputParams": {},
+      "status": "succeeded",
+      "resultSummary": "{\n  \"totalOrders\": 28,\n  \"awaitingFulfilment\": 7,\n  \"deliveredOrders\": 12,\n  \"pendingPayments\": 2,\n  \"inventoryShortages\": 7,\n  \"activeExcep",
+      "durationMs": 5,
+      "timestamp": "2026-12-07T15:15:37.907Z"
+    },
+    {
+      "toolExecutionId": "TOOL-A9B47915",
+      "toolName": "verify_payment",
+      "source": "direct_mcp",
+      "inputParams": {
+        "orderId": "ORD1025",
+        "syncIfSafe": false
+      },
+      "status": "succeeded",
+      "resultSummary": "Payment PAY-1025-1 succeeded ($240) on demo gateway, but ORD1025 is still marked 'pending' / 'pending'.",
+      "durationMs": 6,
+      "timestamp": "2026-12-07T15:15:37.915Z"
+    },
+    {
+      "toolExecutionId": "TOOL-54187931",
+      "sessionId": "SES-6B687925",
+      "toolName": "get_order_details",
+      "source": "agent_loop",
+      "inputParams": {
+        "orderId": "ORD1025"
+      },
+      "status": "succeeded",
+      "resultSummary": "{\n  \"order\": {\n    \"orderId\": \"ORD1025\",\n    \"customerId\": \"CUST-101\",\n    \"customerName\": \"Apex Retail Group\",\n    \"products\": [\n      {\n  ",
+      "durationMs": 6,
+      "timestamp": "2026-12-07T15:15:37.931Z"
+    },
+    {
+      "toolExecutionId": "TOOL-B36E7939",
+      "sessionId": "SES-6B687925",
+      "toolName": "verify_payment",
+      "source": "agent_loop",
+      "inputParams": {
+        "orderId": "ORD1025",
+        "syncIfSafe": false
+      },
+      "status": "succeeded",
+      "resultSummary": "Payment PAY-1025-1 succeeded ($240) on demo gateway, but ORD1025 is still marked 'pending' / 'pending'.",
+      "durationMs": 6,
+      "timestamp": "2026-12-07T15:15:37.939Z"
+    },
+    {
+      "toolExecutionId": "TOOL-1F1B7960",
+      "toolName": "get_order_details",
+      "source": "direct_mcp",
+      "inputParams": {
+        "orderId": "ORD1025"
+      },
+      "status": "succeeded",
+      "resultSummary": "{\n  \"order\": {\n    \"orderId\": \"ORD1025\",\n    \"customerId\": \"CUST-101\",\n    \"customerName\": \"Apex Retail Group\",\n    \"products\": [\n      {\n  ",
+      "durationMs": 11,
+      "timestamp": "2026-12-07T15:15:37.960Z"
+    },
+    {
+      "toolExecutionId": "TOOL-DD957969",
+      "toolName": "verify_payment",
+      "source": "direct_mcp",
+      "inputParams": {
+        "orderId": "ORD1025",
+        "syncIfSafe": false
+      },
+      "status": "succeeded",
+      "resultSummary": "Payment PAY-1025-1 succeeded ($240) on demo gateway, but ORD1025 is still marked 'pending' / 'pending'.",
+      "durationMs": 7,
+      "timestamp": "2026-12-07T15:15:37.969Z"
+    },
+    {
+      "toolExecutionId": "TOOL-53A77975",
+      "toolName": "check_delivery_status",
+      "source": "direct_mcp",
+      "inputParams": {
+        "orderId": "ORD1025"
+      },
+      "status": "succeeded",
+      "resultSummary": "Order ORD1025 has not been dispatched yet (fulfilmentStatus: awaiting).",
+      "durationMs": 5,
+      "timestamp": "2026-12-07T15:15:37.975Z"
+    },
+    {
+      "toolExecutionId": "TOOL-7D537981",
+      "toolName": "analyze_order_risk",
+      "source": "direct_mcp",
+      "inputParams": {
+        "orderId": "ORD1025"
+      },
+      "status": "succeeded",
+      "resultSummary": "{\n  \"orderId\": \"ORD1025\",\n  \"riskLevel\": \"high\",\n  \"riskFactors\": [\n    \"Payment PAY-1025-1 succeeded ($240) on demo gateway, but ORD1025 is",
+      "durationMs": 4,
+      "timestamp": "2026-12-07T15:15:37.981Z"
+    },
+    {
+      "toolExecutionId": "TOOL-A8D37988",
+      "toolName": "check_inventory",
+      "source": "direct_mcp",
+      "inputParams": {
+        "sku": "SKU-PRO-HUB"
+      },
+      "status": "succeeded",
+      "resultSummary": "{\n  \"count\": 1,\n  \"inventory\": [\n    {\n      \"product\": {\n        \"productId\": \"PRD-01\",\n        \"sku\": \"SKU-PRO-HUB\",\n        \"name\": \"Pro ",
+      "durationMs": 5,
+      "timestamp": "2026-12-07T15:15:37.988Z"
     }
   ],
   "auditLogs": [
@@ -3872,6 +4074,53 @@
       "entityId": "PRD-09",
       "summary": "Generated network-wide reorder recommendation for SKU-NAS-8BAY (7 available across 3 hubs)",
       "idempotencyKey": "EXC-KEY-PRD-09-G"
+    },
+    {
+      "auditId": "AUD-537853-EE81",
+      "timestamp": "2026-12-07T15:15:37.853Z",
+      "actor": "OrderPilot AI Agent",
+      "actorRole": "autonomous_agent",
+      "action": "agent.session_failed",
+      "entityType": "agent",
+      "entityId": "SES-A9717661",
+      "summary": "Agent session SES-A9717661 failed [GEMINI_QUOTA_EXHAUSTED] after 1 Gemini call(s): 429 RESOURCE_EXHAUSTED: quota exceeded for gemini-4-hydrogen. {\"retryDelay\":\"43s\"}",
+      "metadata": {
+        "errorCode": "GEMINI_QUOTA_EXHAUSTED",
+        "retryAfterSeconds": 43,
+        "geminiCallsCount": 1
+      }
+    },
+    {
+      "auditId": "AUD-537942-D5AC",
+      "timestamp": "2026-12-07T15:15:37.942Z",
+      "actor": "OrderPilot AI Agent",
+      "actorRole": "autonomous_agent",
+      "action": "agent.session_completed",
+      "entityType": "agent",
+      "entityId": "SES-6B687925",
+      "summary": "Completed instruction \"Investigate order ORD1025.\" (2 Gemini call(s), 2 MCP tools, 0 approval(s) queued)",
+      "metadata": {
+        "geminiCallsCount": 2,
+        "toolsExecutedCount": 2
+      }
+    },
+    {
+      "auditId": "AUD-537989-29CD",
+      "timestamp": "2026-12-07T15:15:37.989Z",
+      "actor": "Test Operator",
+      "actorRole": "operator",
+      "action": "mcp.manual_investigation_readonly",
+      "entityType": "agent",
+      "entityId": "ORD1025",
+      "summary": "Ran Manual MCP Investigation (Read-Only, 0 Gemini calls) for \"Investigate order ORD1025.\" (5 MCP tools)",
+      "metadata": {
+        "mode": "manual_mcp_readonly",
+        "aiUsed": false,
+        "targetOrderIds": [
+          "ORD1025"
+        ],
+        "toolsCount": 5
+      }
     }
   ],
   "notifications": [
@@ -3920,8 +4169,8 @@
       "maxWorkflowRetries": 3,
       "autoResolveSafeExceptions": true,
       "requireApprovalAboveAmount": 250,
-      "updatedAt": "2026-12-04T19:20:08.528Z",
-      "updatedBy": "Elena Vance"
+      "updatedAt": "2026-12-07T15:15:37.641Z",
+      "updatedBy": "Test Setup"
     }
   ]
 }

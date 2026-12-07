@@ -9,6 +9,37 @@ let mcpClient: Client | null = null;
 let mcpTransport: StreamableHTTPClientTransport | null = null;
 let connectPromise: Promise<Client> | null = null;
 
+const CAPABILITIES_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+const METRICS_RESOURCE_CACHE_TTL_MS = 30 * 1000; // 30 seconds
+
+const MUTATING_MCP_TOOLS = new Set([
+  'reserve_inventory',
+  'verify_payment',
+  'detect_order_exception',
+  'recommend_resolution',
+  'create_support_ticket',
+  'request_action_approval',
+  'dispatch_shipment',
+  'send_customer_notice',
+  'trigger_workflow',
+]);
+
+export interface McpCapabilitiesSnapshot {
+  connected: boolean;
+  endpoint: string;
+  transport: string;
+  sessionId: string | null;
+  serverVersion: { name: string; version: string } | null;
+  serverCapabilities: Record<string, unknown> | null;
+  tools: Array<{ name: string; description?: string; inputSchema?: unknown }>;
+  resources: Array<{ uri: string; name: string; description?: string; mimeType?: string }>;
+  prompts: Array<{ name: string; description?: string }>;
+  cached?: boolean;
+}
+
+let capabilitiesCache: { data: McpCapabilitiesSnapshot; expiresAt: number } | null = null;
+const resourceCache = new Map<string, { data: unknown; expiresAt: number }>();
+
 function getMcpEndpointUrl(): URL {
   return new URL(`http://127.0.0.1:${ENV.PORT}/mcp`);
 }
@@ -42,10 +73,24 @@ export async function getMcpClient(): Promise<Client> {
   }
 }
 
+export function invalidateMcpCaches(): void {
+  capabilitiesCache = null;
+  resourceCache.clear();
+}
+
+export function invalidateOperationalContextCache(): void {
+  resourceCache.clear();
+}
+
 export function resetMcpClient(): void {
+  const prevClient = mcpClient;
+  const prevTransport = mcpTransport;
   mcpClient = null;
   mcpTransport = null;
   connectPromise = null;
+  invalidateMcpCaches();
+  prevTransport?.close().catch(() => undefined);
+  prevClient?.close().catch(() => undefined);
 }
 
 async function withMcpClient<T>(fn: (client: Client) => Promise<T>): Promise<T> {
@@ -59,29 +104,56 @@ async function withMcpClient<T>(fn: (client: Client) => Promise<T>): Promise<T> 
   }
 }
 
-export async function discoverMcpCapabilities() {
+export async function discoverMcpCapabilities(options?: { forceRefresh?: boolean }): Promise<McpCapabilitiesSnapshot> {
+  const forceRefresh = Boolean(options?.forceRefresh);
+  if (!forceRefresh && capabilitiesCache && Date.now() < capabilitiesCache.expiresAt) {
+    return {
+      ...capabilitiesCache.data,
+      sessionId: mcpTransport?.sessionId || capabilitiesCache.data.sessionId,
+      cached: true,
+    };
+  }
+
   return withMcpClient(async (client) => {
     const [toolsRes, resourcesRes, promptsRes] = await Promise.all([
       client.listTools(),
       client.listResources(),
       client.listPrompts(),
     ]);
-    return {
+    const snapshot: McpCapabilitiesSnapshot = {
       connected: true,
       endpoint: '/mcp',
       transport: 'Streamable HTTP',
       sessionId: mcpTransport?.sessionId || null,
-      serverVersion: client.getServerVersion() || null,
-      serverCapabilities: client.getServerCapabilities() || null,
+      serverVersion: (client.getServerVersion() as { name: string; version: string } | undefined) || null,
+      serverCapabilities: (client.getServerCapabilities() as Record<string, unknown> | undefined) || null,
       tools: toolsRes.tools,
       resources: resourcesRes.resources,
       prompts: promptsRes.prompts,
+      cached: false,
     };
+    capabilitiesCache = {
+      data: snapshot,
+      expiresAt: Date.now() + CAPABILITIES_CACHE_TTL_MS,
+    };
+    return snapshot;
   });
 }
 
-export async function readMcpResource(uri: string): Promise<unknown> {
-  return withMcpClient((client) => client.readResource({ uri }));
+export async function readMcpResource(uri: string, options?: { forceRefresh?: boolean }): Promise<unknown> {
+  const forceRefresh = Boolean(options?.forceRefresh);
+  const cacheable = uri === 'orderpilot://operations/metrics';
+  if (cacheable && !forceRefresh) {
+    const hit = resourceCache.get(uri);
+    if (hit && Date.now() < hit.expiresAt) {
+      return hit.data;
+    }
+  }
+  const data = await withMcpClient((client) => client.readResource({ uri }));
+  if (cacheable) {
+    resourceCache.set(uri, { data, expiresAt: Date.now() + METRICS_RESOURCE_CACHE_TTL_MS });
+  }
+  return data;
 }
 
 export async function getMcpPrompt(name: string, args: Record<string, string>): Promise<unknown> {
@@ -129,6 +201,8 @@ export async function callMcpTool(params: {
     if (isError) {
       status = 'failed';
       errorDetails = rawText;
+    } else if (MUTATING_MCP_TOOLS.has(params.toolName)) {
+      invalidateOperationalContextCache();
     }
   } catch (err) {
     isError = true;
@@ -270,4 +344,3 @@ export async function verifyMcpConnectivity(): Promise<{
     }
   }
 }
-
